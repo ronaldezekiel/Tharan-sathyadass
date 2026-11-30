@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landing colours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;700&family=Special+Elite&family=Zeyada&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fafaf8;--ink:#1b1a17;--soft:#5f5c54;--line:#dcdad2;--red:#d6342a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo Narrow",Arial Narrow,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:48px 16px 80px}
+.k{font:14px "Special Elite",monospace;color:var(--soft);margin:0}
+h1{font-weight:700;text-transform:uppercase;font-size:clamp(40px,7vw,80px);line-height:.9;margin:8px 0 16px}
+.lede{font-size:19px;line-height:1.45;max-width:40em;margin:0 0 8px}
+.lede+.lede{color:var(--soft);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:48px 40px;margin-top:44px}
+.opt{border-top:1px solid var(--ink);padding-top:14px}
+.head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.head b{font:400 14px "Special Elite",monospace;color:var(--soft)}
+.head h2{margin:0;font-size:32px;text-transform:uppercase;line-height:1}
+.pick{font:28px "Zeyada",cursive;color:var(--red);transform:rotate(-3deg);display:inline-block}
+.sw{display:flex;gap:6px;margin:10px 0 12px}
+.sw span{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.sw code{font:12px "Special Elite",monospace;color:var(--soft);align-self:center;margin-left:6px}
+.shots{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:start}
+.shots a{display:block;border:1px solid var(--line);line-height:0}
+.shots img{width:100%;height:auto}
+.opt p{margin:12px 0 0;font-size:17px;line-height:1.45;color:var(--soft);max-width:36em}
+.go{display:inline-block;margin-top:10px;font:14px "Special Elite",monospace;color:var(--ink);border-bottom:1px solid var(--ink);text-decoration:none}
+.go:hover,.go:focus-visible{color:var(--red);border-color:var(--red)}
+</style>
+</head>
+<body>
+<main>
+  <p class="k">landing page &middot; colour options</p>
+  <h1>Seven grounds,<br>one plain page</h1>
+  <p class="lede">The layout is the same in all seven: his name, two short third-person lines, the three sections, his links, and one charcoal drawing. Only the colour changes, so the comparison is fair.</p>
+  <p class="lede">Each one opens live with a small colour switcher at the bottom of the page. Art and Photography stay exactly as they are.</p>
+
+  <div class="grid">
+    <section class="opt"><div class="head"><b>01</b><h2>White</h2></div>
+      <div class="sw"><span style="background:#fafaf8"></span><span style="background:#1b1a17"></span><span style="background:#d6342a"></span><code>#fafaf8</code></div>
+      <div class="shots"><a href="landing.html?p=white"><img src="media/white.jpg" alt="White landing, desktop" width="1440" height="900" loading="lazy"></a><a href="landing.html?p=white"><img src="media/white-mobile.jpg" alt="White landing, phone" width="390" height="844" loading="lazy"></a></div>
+      <p>The same paper as the Art page, so stepping from the landing into the drawings feels seamless. The quietest option.</p>
+      <a class="go" href="landing.html?p=white">open live</a></section>
+
+    <section class="opt"><div class="head"><b>02</b><h2>Sand</h2><span class="pick">my pick</span></div>
+      <div class="sw"><span style="background:#ece4d4"></span><span style="background:#2a241c"></span><span style="background:#a4572c"></span><code>#ece4d4</code></div>
+      <div class="shots"><a href="landing.html?p=sand"><img src="media/sand.jpg" alt="Sand landing, desktop" width="1440" height="900" loading="lazy"></a><a href="landing.html?p=sand"><img src="media/sand-mobile.jpg" alt="Sand landing, phone" width="390" height="844" loading="lazy"></a></div>
+      <p>Unbleached paper. Warm enough to feel earthy and handmade, light enough that it still sits next to the white Art page without a jump.</p>
+      <a class="go" href="landing.html?p=sand">open live</a></section>
+
+    <section class="opt"><div class="head"><b>03</b><h2>Clay</h2></div>
+      <div class="sw"><span style="background:#dcc0a6"></span><span style="background:#2e1e14"></span><span style="background:#8c3a1c"></span><code>#dcc0a6</code></div>
+      <div class="shots"><a href="landing.html?p=clay"><img src="media/clay.jpg" alt="Clay landing, desktop" width="1440" height="900" loading="lazy"></a><a href="landing.html?p=clay"><img src="media/clay-mobile.jpg" alt="Clay landing, phone" width="390" height="844" loading="lazy"></a></div>
+      <p>Dry terracotta. Noticeably warmer and more personal than sand; the charcoal still reads cleanly on it.</p>
+      <a class="go" href="landing.html?p=clay">open live</a></section>
+
+    <section class="opt"><div class="head"><b>04</b><h2>Ochre</h2></div>
+      <div class="sw"><span style="background:#d9ab55"></span><span style="background:#2b1f0d"></span><span style="background:#7a2e14"></span><code>#d9ab55</code></div>
+      <div class="shots"><a href="landing.html?p=ochre"><img src="media/ochre.jpg" alt="Ochre landing, desktop" width="1440" height="900" loading="lazy"></a><a href="landing.html?p=ochre"><img src="media/ochre-mobile.jpg" alt="Ochre landing, phone" width="390" height="844" loading="lazy"></a></div>
+      <p>Turmeric and earth pigment. The boldest of the light options and the most memorable; it turns the drawing golden.</p>
+      <a class="go" href="landing.html?p=ochre">open live</a></section>
+
+    <section class="opt"><div class="head"><b>05</b><h2>Sage</h2></div>
+      <div class="sw"><span style="background:#cfd0bb"></span><span style="background:#23271c"></span><span style="background:#8a4a22"></span><code>#cfd0bb</code></div>
+      <div class="shots"><a href="landing.html?p=sage"><img src="media/sage.jpg" alt="Sage landing, desktop" width="1440" height="900" loading="lazy"></a><a href="landing.html?p=sage"><img src="media/sage-mobile.jpg" alt="Sage landing, phone" width="390" height="844" loading="lazy"></a></div>
+      <p>Dusty leaf green. Calm and cool; less "earth", more outdoors, which suits the running side of his work.</p>
+      <a class="go" href="landing.html?p=sage">open live</a></section>
+
+    <section class="opt"><div class="head"><b>06</b><h2>Laterite</h2></div>
+      <div class="sw"><span style="background:#8c3f27"></span><span style="background:#f3e6d2"></span><span style="background:#f0c46a"></span><code>#8c3f27</code></div>
+      <div class="shots"><a href="landing.html?p=laterite"><img src="media/laterite.jpg" alt="Laterite landing, desktop" width="1440" height="900" loading="lazy"></a><a href="landing.html?p=laterite"><img src="media/laterite-mobile.jpg" alt="Laterite landing, phone" width="390" height="844" loading="lazy"></a></div>
+      <p>The red soil of Bangalore. A dark ground, so the drawing sits on a sheet of paper instead. The strongest sense of place.</p>
+      <a class="go" href="landing.html?p=laterite">open live</a></section>
+
+    <section class="opt"><div class="head"><b>07</b><h2>Umber</h2></div>
+      <div class="sw"><span style="background:#2c241e"></span><span style="background:#ede4d6"></span><span style="background:#c9773d"></span><code>#2c241e</code></div>
+      <div class="shots"><a href="landing.html?p=umber"><img src="media/umber.jpg" alt="Umber landing, desktop" width="1440" height="900" loading="lazy"></a><a href="landing.html?p=umber"><img src="media/umber-mobile.jpg" alt="Umber landing, phone" width="390" height="844" loading="lazy"></a></div>
+      <p>Charcoal brown. Moody, and a natural bridge to the near-black Photography page.</p>
+      <a class="go" href="landing.html?p=umber">open live</a></section>
+  </div>
+</main>
+</body>
+</html>
