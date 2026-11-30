@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-p="white" data-v="print">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tharan Sathyadass</title>
+<meta name="description" content="Tharan Sathyadass, artist and photographer from Bangalore.">
+<script>
+/* preview only: ?p= colour (white|sand|clay|ochre|sage|laterite|umber|soot), ?v= portrait treatment (print|ink|colour) */
+(function(){var q=new URLSearchParams(location.search),r=document.documentElement;if(q.get('p'))r.setAttribute('data-p',q.get('p'));if(q.get('v'))r.setAttribute('data-v',q.get('v'))})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400;0,500;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* centred layout (after Ron's reference): a labelled header row and footer row frame the sheet,
+   with a small portrait and a short uppercase bio in the middle. Colour palettes and the paper
+   texture are the same as the other landing previews. */
+html{--bg:#fafaf8;--fg:#1b1a17;--soft:#5f5c54;--rule:#dcdad2;--card:transparent;--grain:.85}
+html[data-p=sand]    {--bg:#ece4d4;--fg:#2a241c;--soft:#6e6352;--rule:#d3c7b0}
+html[data-p=clay]    {--bg:#dcc0a6;--fg:#2e1e14;--soft:#6b4d38;--rule:#c4a588}
+html[data-p=ochre]   {--bg:#d9ab55;--fg:#2b1f0d;--soft:#5e4520;--rule:#bf9441}
+html[data-p=sage]    {--bg:#cfd0bb;--fg:#23271c;--soft:#555b47;--rule:#b5b79e}
+html[data-p=laterite]{--bg:#8c3f27;--fg:#f3e6d2;--soft:#e0bfa4;--rule:#a65a3f;--card:#efe6d6}
+html[data-p=umber]   {--bg:#2c241e;--fg:#ede4d6;--soft:#b3a691;--rule:#463a30;--card:#ebe4d6}
+html[data-p=soot]    {--bg:#17120f;--fg:#ebe2d3;--soft:#a3957f;--rule:#2f2620;--card:#e8e0d1}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{position:relative;color:var(--fg);font-family:"Archivo Narrow",Arial Narrow,sans-serif;font-size:15px;line-height:1.3;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+/* paper texture printed on the page: scrolls with the content */
+body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:var(--grain);mix-blend-mode:multiply;background:url(paper/paper-c-wide.jpg) center/100% 100% no-repeat}
+@media (max-aspect-ratio:1/1){body::before{background-image:url(paper/paper-c-tall.jpg)}}
+html[data-p=laterite] body::before,html[data-p=umber] body::before,html[data-p=soot] body::before{mix-blend-mode:screen;opacity:.42;background-image:url(paper/paper-c-wide-dark.jpg)}
+@media (max-aspect-ratio:1/1){html[data-p=laterite] body::before,html[data-p=umber] body::before,html[data-p=soot] body::before{background-image:url(paper/paper-c-tall-dark.jpg)}}
+body>*{position:relative;z-index:1}
+body>main{z-index:auto} /* no stacking context, so the portrait can multiply into the paper */
+
+/* label rows: an upright line with an italic line under it */
+.row{display:grid;grid-template-columns:1.1fr .9fr .9fr 1.6fr;gap:16px;padding:30px clamp(24px,3.4vw,52px)}
+.row>*{min-width:0}
+.row span,.row a{display:block}
+.row i{display:block;font-style:italic;color:var(--soft)}
+.row .end{text-align:right}
+.row a{transition:opacity .2s}
+.row a:hover,.row a:focus-visible{opacity:.6;outline:none}
+.row a:focus-visible{text-decoration:underline}
+.row b{font-weight:400;font-family:"Special Elite",monospace;font-size:12px;color:var(--soft);margin-right:6px}
+
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:16px 24px 24px;text-align:center}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.por{margin:0;width:clamp(150px,15vw,200px)}
+.por img{display:block;width:100%;height:auto}
+.por .t{display:none}
+/* print: a torn photocopy taped onto the sheet */
+html[data-v=print] .por{transform:rotate(-1.5deg);position:relative;filter:drop-shadow(0 1px 1px rgba(30,20,10,.18)) drop-shadow(0 6px 10px rgba(30,20,10,.12))}
+html[data-v=print] .por .t{display:block;position:absolute;left:50%;top:-9px;width:62px;height:18px;margin-left:-31px;transform:rotate(3deg);background:rgba(222,208,170,.78);z-index:2;
+  clip-path:polygon(0 10%,5% 0,9% 12%,14% 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,10% 100%,6% 88%,2% 100%,0 90%,3% 55%,0 30%)}
+/* ink and colour are printed straight onto the paper (multiply); on dark grounds they sit on a paper card */
+html[data-v=ink] .por img,html[data-v=colour] .por img{mix-blend-mode:multiply}
+html[data-p=laterite]:not([data-v=print]) .por,html[data-p=umber]:not([data-v=print]) .por,html[data-p=soot]:not([data-v=print]) .por{background:var(--card);padding:10px 10px 12px;transform:rotate(1deg);box-shadow:0 2px 3px rgba(0,0,0,.25),0 12px 24px rgba(0,0,0,.25)}
+
+.bio{margin:0;max-width:30em;text-transform:uppercase;font-size:14.5px;line-height:1.38;letter-spacing:.02em;text-wrap:balance}
+.bio em{font-style:italic}
+.bio+.bio{margin-top:-18px;color:var(--soft)}
+
+@media (max-width:760px){
+  .row{grid-template-columns:1fr 1fr;row-gap:14px;padding:20px}
+  .row .end{text-align:left}
+  .row .r2{text-align:right}
+  main{gap:26px;padding:28px 20px}
+  .por{width:min(46vw,190px)}
+  .bio{font-size:13.5px}
+}
+
+/* preview switchers (not part of the design) */
+.pal{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:90;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:5px;border-radius:18px;background:rgba(20,18,15,.84);font:12px "Special Elite",monospace;max-width:calc(100vw - 20px)}
+.pal a{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 5px;border-radius:999px;color:#eee}
+.pal a span{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.5)}
+.pal a[aria-current]{background:rgba(255,255,255,.2)}
+.pal hr{width:100%;border:0;margin:0}
+.shot .pal{display:none}
+@media (max-width:719px){.pal a{padding:4px}.pal .c em{display:none}}
+</style>
+</head>
+<body>
+<header class="row">
+  <a href="#"><span>THARAN</span><i>Sathyadass</i></a>
+  <span class="r2"><span>Artist</span><i>Entrepreneur, Photographer</i></span>
+  <span><span>Kothanur</span><i>Bangalore, India</i></span>
+  <span class="end r2"><a href="mailto:tharan.y.sathyadass@gmail.com">tharan.y.sathyadass@gmail.com</a><a href="https://www.instagram.com/th.sathyadass" target="_blank" rel="noopener"><i>instagram / th.sathyadass</i></a></span>
+</header>
+
+<main>
+  <h1>Tharan Sathyadass</h1>
+  <figure class="por"><span class="t" aria-hidden="true"></span><img id="por" src="portrait/print.png" alt="Portrait of Tharan Sathyadass" width="618" height="764"></figure>
+  <p class="bio">Tharan Sathyadass is a Bangalore-based Indian artist and photographer whose practice centres on capturing the relationship between <em>people</em> and their <em>surroundings</em>.</p>
+  <p class="bio">His photojournals have been published by the Museum of Art &amp; Photography. He co-founded Kothanur Run Club and founded The ArtWave.</p>
+</main>
+
+<footer class="row">
+  <a href="https://ronaldezekiel.github.io/Tharan-sathyadass/art.html"><span><b>01</b>ART</span><i>Charcoal, ink &amp; watercolour</i></a>
+  <a class="r2" href="https://ronaldezekiel.github.io/Tharan-sathyadass/photos.html"><span><b>02</b>PHOTOGRAPHY</span><i>People &amp; their surroundings</i></a>
+  <a href="https://ronaldezekiel.github.io/Tharan-sathyadass/run-club.html"><span><b>03</b>WORK</span><i>Run club, ArtWave &amp; press</i></a>
+  <span class="end r2"><a href="https://www.behance.net/tharansathyad" target="_blank" rel="noopener">Behance &middot; <span style="display:inline">LinkedIn</span></a><i>&copy; 2026 Tharan Sathyadass</i></span>
+</footer>
+
+<nav class="pal" aria-label="Preview options" id="pal"></nav>
+<script>
+(function(){
+  var r=document.documentElement,q=new URLSearchParams(location.search);
+  var V={print:'portrait/print.png',ink:'portrait/ink.png',colour:'portrait/faded.jpg'};
+  var v=r.getAttribute('data-v');document.getElementById('por').src=V[v]||V.print;
+  if(q.has('shot'))document.body.classList.add('shot');
+  var P=[['white','#fafaf8'],['sand','#ece4d4'],['clay','#dcc0a6'],['ochre','#d9ab55'],['sage','#cfd0bb'],['laterite','#8c3f27'],['umber','#2c241e'],['soot','#17120f']];
+  var p=r.getAttribute('data-p'),nav=document.getElementById('pal'),h='';
+  P.forEach(function(x){h+='<a class="c" href="?p='+x[0]+'&v='+v+'"'+(x[0]===p?' aria-current="true"':'')+'><span style="background:'+x[1]+'"></span><em>'+x[0]+'</em></a>'});
+  h+='<hr>';
+  ['print','ink','colour'].forEach(function(x){h+='<a href="?p='+p+'&v='+x+'"'+(x===v?' aria-current="true"':'')+'>'+x+'</a>'});
+  nav.innerHTML=h;
+})();
+</script>
+</body>
+</html>
