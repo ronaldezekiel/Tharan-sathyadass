@@ -16,14 +16,14 @@
 /* ---------- palettes: one layout, only colour changes ----------
    --bg page, --fg text, --soft secondary text, --rule hairlines, --accent crayon/underline,
    --card paper card behind the drawing on dark grounds */
-html{--bg:#fafaf8;--fg:#1b1a17;--soft:#5f5c54;--rule:#dcdad2;--accent:#d6342a;--card:transparent;--chrome:#1b1a17;--grain:1}
-html[data-p=sand]    {--bg:#ece4d4;--fg:#2a241c;--soft:#6e6352;--rule:#d3c7b0;--accent:#a4572c;--chrome:#2a241c;--grain:1}
-html[data-p=clay]    {--bg:#dcc0a6;--fg:#2e1e14;--soft:#6b4d38;--rule:#c4a588;--accent:#8c3a1c;--chrome:#2e1e14;--grain:1}
-html[data-p=ochre]   {--bg:#d9ab55;--fg:#2b1f0d;--soft:#5e4520;--rule:#bf9441;--accent:#7a2e14;--chrome:#2b1f0d;--grain:1}
-html[data-p=sage]    {--bg:#cfd0bb;--fg:#23271c;--soft:#555b47;--rule:#b5b79e;--accent:#8a4a22;--chrome:#23271c;--grain:1}
-html[data-p=laterite]{--bg:#8c3f27;--fg:#f3e6d2;--soft:#e0bfa4;--rule:#a65a3f;--accent:#f0c46a;--card:#efe6d6;--chrome:#f3e6d2;--grain:1}
-html[data-p=umber]   {--bg:#2c241e;--fg:#ede4d6;--soft:#b3a691;--rule:#463a30;--accent:#c9773d;--card:#ebe4d6;--chrome:#ede4d6;--grain:1}
-html[data-p=soot]    {--bg:#17120f;--fg:#ebe2d3;--soft:#a3957f;--rule:#2f2620;--accent:#b5603a;--card:#e8e0d1;--chrome:#ebe2d3;--grain:1}
+html{--bg:#fafaf8;--fg:#1b1a17;--soft:#5f5c54;--rule:#dcdad2;--accent:#d6342a;--card:transparent;--chrome:#1b1a17;--grain:.85}
+html[data-p=sand]    {--bg:#ece4d4;--fg:#2a241c;--soft:#6e6352;--rule:#d3c7b0;--accent:#a4572c;--chrome:#2a241c;--grain:.85}
+html[data-p=clay]    {--bg:#dcc0a6;--fg:#2e1e14;--soft:#6b4d38;--rule:#c4a588;--accent:#8c3a1c;--chrome:#2e1e14;--grain:.85}
+html[data-p=ochre]   {--bg:#d9ab55;--fg:#2b1f0d;--soft:#5e4520;--rule:#bf9441;--accent:#7a2e14;--chrome:#2b1f0d;--grain:.85}
+html[data-p=sage]    {--bg:#cfd0bb;--fg:#23271c;--soft:#555b47;--rule:#b5b79e;--accent:#8a4a22;--chrome:#23271c;--grain:.85}
+html[data-p=laterite]{--bg:#8c3f27;--fg:#f3e6d2;--soft:#e0bfa4;--rule:#a65a3f;--accent:#f0c46a;--card:#efe6d6;--chrome:#f3e6d2;--grain:.85}
+html[data-p=umber]   {--bg:#2c241e;--fg:#ede4d6;--soft:#b3a691;--rule:#463a30;--accent:#c9773d;--card:#ebe4d6;--chrome:#ede4d6;--grain:.85}
+html[data-p=soot]    {--bg:#17120f;--fg:#ebe2d3;--soft:#a3957f;--rule:#2f2620;--accent:#b5603a;--card:#e8e0d1;--chrome:#ebe2d3;--grain:.85}
 
 html,body{background:var(--bg)}
 body.home{color:var(--fg);--ink-soft:var(--soft);--line:var(--rule);--paper:var(--bg);--red:var(--accent);min-height:100vh;min-height:100svh}
@@ -33,19 +33,15 @@ body.home{color:var(--fg);--ink-soft:var(--soft);--line:var(--rule);--paper:var(
 .home .pin a{border-color:currentColor}
 .home .menu-btn:focus-visible{outline-color:var(--chrome)}
 .home .menu{color:var(--fg)}
-/* photocopy paper (after Ron's reference): clean sheet, soft even grain, a few toner specks,
-   toner grime only around the edges, two faint scuff lines from the copier glass */
-body.home::before,body.home::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain)}
-body.home::before{mix-blend-mode:multiply;background:
-  linear-gradient(to bottom,transparent 37.9%,rgba(0,0,0,.05) 38%,transparent 38.15%),
-  linear-gradient(to right,transparent 71.9%,rgba(0,0,0,.04) 72%,transparent 72.12%),
-  linear-gradient(176deg,transparent 61.9%,rgba(0,0,0,.05) 62%,transparent 62.1%),
-  linear-gradient(181.2deg,transparent 22.4%,rgba(0,0,0,.035) 22.5%,rgba(0,0,0,.06) 22.56%,transparent 22.66%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='1' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08  0 0 0 0 .08  0 0 0 0 .08  0 0 0 24 -18.6'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23s)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .2  0 0 0 -1.4 .8'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)' opacity='.22'/%3E%3C/svg%3E")}
-body.home::after{mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='4' seed='9' stitchTiles='stitch' result='a'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' seed='4' stitchTiles='stitch' result='b'/%3E%3CfeComposite in='a' in2='b' operator='arithmetic' k2='.55' k3='.8'/%3E%3CfeColorMatrix values='0 0 0 0 .07  0 0 0 0 .07  0 0 0 0 .07  0 0 0 30 -22.6'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23g)'/%3E%3C/svg%3E");
-  -webkit-mask-image:radial-gradient(ellipse 72% 72% at 40% 50%,transparent 74%,rgba(0,0,0,.55) 90%,#000 100%);mask-image:radial-gradient(ellipse 72% 72% at 40% 50%,transparent 74%,rgba(0,0,0,.55) 90%,#000 100%)}
-html[data-p=laterite] body.home::before,html[data-p=umber] body.home::before,html[data-p=soot] body.home::before{mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='1' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .92  0 0 0 0 .9  0 0 0 0 .85  0 0 0 24 -18.6'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23s)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9  0 0 0 0 .88  0 0 0 0 .84  0 0 0 -1.4 .8'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23f)' opacity='.22'/%3E%3C/svg%3E")}
-html[data-p=laterite] body.home::after,html[data-p=umber] body.home::after,html[data-p=soot] body.home::after{mix-blend-mode:screen;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='4' seed='9' stitchTiles='stitch' result='a'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' seed='4' stitchTiles='stitch' result='b'/%3E%3CfeComposite in='a' in2='b' operator='arithmetic' k2='.55' k3='.8'/%3E%3CfeColorMatrix values='0 0 0 0 .92  0 0 0 0 .9  0 0 0 0 .85  0 0 0 30 -22.6'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23g)'/%3E%3C/svg%3E")}
+/* worn photocopied sheet (after Ron's references): paper/paper-*.jpg are generated scans with
+   soft grain, a dirty edge frame and border line, a fold crease, a charcoal smudge, dust,
+   scuffs and a faint pencil loop. Multiplied onto light grounds; a light version is screened
+   onto dark grounds. */
+body.home::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain);mix-blend-mode:multiply;
+  background:url(paper/paper-wide.jpg) center/100% 100% no-repeat}
+@media (max-aspect-ratio:1/1){body.home::before{background-image:url(paper/paper-tall.jpg)}}
+html[data-p=laterite] body.home::before,html[data-p=umber] body.home::before,html[data-p=soot] body.home::before{mix-blend-mode:screen;opacity:.42;background-image:url(paper/paper-wide-dark.jpg)}
+@media (max-aspect-ratio:1/1){html[data-p=laterite] body.home::before,html[data-p=umber] body.home::before,html[data-p=soot] body.home::before{background-image:url(paper/paper-tall-dark.jpg)}}
 
 .home main{position:relative;z-index:1}
 .intro{display:grid;grid-template-columns:1fr;gap:40px;padding-top:110px;padding-bottom:110px}
@@ -96,7 +92,8 @@ html[data-p=laterite] .piece .card,html[data-p=umber] .piece .card,html[data-p=s
 .pal a[aria-current]{background:rgba(255,255,255,.18)}
 .shot .pal{display:none}
 body.home.shot{position:relative}
-body.home.shot::before,body.home.shot::after{position:absolute}
+body.home.shot::before{position:absolute}
+@media (max-aspect-ratio:1/1){body.home.shot::before{background-image:url(paper/paper-long.jpg)}html[data-p=laterite] body.home.shot::before,html[data-p=umber] body.home.shot::before,html[data-p=soot] body.home.shot::before{background-image:url(paper/paper-long-dark.jpg)}}
 @media (max-width:719px){.pal a{padding:4px}.pal a em{display:none}}
 </style>
 </head>
