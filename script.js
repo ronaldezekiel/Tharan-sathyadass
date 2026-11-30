@@ -359,18 +359,22 @@
     });
   }
 
-  /* ---------- one hand-drawn underline per section heading ---------- */
-  document.querySelectorAll('.sec-head h2, .sec-head h1').forEach(function (h) {
-    var ns = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'uline');
-    svg.setAttribute('viewBox', '0 0 200 12');
-    svg.setAttribute('preserveAspectRatio', 'none');
-    svg.setAttribute('aria-hidden', 'true');
-    var p = document.createElementNS(ns, 'path');
-    p.setAttribute('class', 'crayon red');
-    p.setAttribute('d', 'M3 7 C 40 3, 80 10, 120 6 S 175 5, 197 7');
-    svg.appendChild(p);
-    h.appendChild(svg);
+  /* ---------- photography: count per project, swipe counter on phones ---------- */
+  document.querySelectorAll('.collage.photo[data-series]').forEach(function (strip) {
+    var items = strip.querySelectorAll('figure.work');
+    var n = items.length;
+    document.querySelectorAll('[data-count="' + strip.dataset.series + '"]').forEach(function (c) { c.textContent = n + ' photographs'; });
+    var ctr = el('p', 'swipe-count mono', '1 / ' + n);
+    ctr.setAttribute('aria-hidden', 'true');
+    strip.parentNode.insertBefore(ctr, strip.nextSibling);
+    var t;
+    strip.addEventListener('scroll', function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        var w = items[0] ? items[0].getBoundingClientRect().width : 1;
+        var i = Math.round(strip.scrollLeft / (w + 14));
+        ctr.textContent = Math.min(n, i + 1) + ' / ' + n;
+      }, 60);
+    }, { passive: true });
   });
 })();

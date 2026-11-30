@@ -6,107 +6,161 @@
 <title>Tharan Sathyadass</title>
 <meta name="description" content="Tharan Sathyadass is a Bangalore-based Indian artist and photographer whose practice centres on the relationship between people and their surroundings.">
 <meta name="color-scheme" content="light dark">
-<script>
-/* light (white) / dark (soot): follows the system setting unless the visitor picked one */
-(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}
-  if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);})();
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400;0,500;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400;0,500;1,400&family=Special+Elite&family=Zeyada&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="images/portrait/tharan-print.webp">
 <style>
-/* Landing: a worn photocopied sheet. Labelled header and footer rows frame it; a small taped
-   photocopy of Tharan sits in the centre with his bio under it. Light = white, dark = soot. */
-:root{--bg:#fafaf8;--fg:#1b1a17;--soft:#5f5c54;--paper:url(images/paper/paper-c-wide.jpg);--paper-tall:url(images/paper/paper-c-tall.jpg);--blend:multiply;--grain:.85}
-:root[data-theme=dark]{--bg:#17120f;--fg:#ebe2d3;--soft:#a3957f;--paper:url(images/paper/paper-c-wide-dark.jpg);--paper-tall:url(images/paper/paper-c-tall-dark.jpg);--blend:screen;--grain:.42}
+/* Landing: a worn photocopied sheet. Location top left, About top right, the three sections
+   along the bottom with Contact at the right. A small taped photocopy of Tharan in the centre
+   with his name handwritten under it. Light = white, dark = soot, following the system setting. */
+:root{--bg:#fafaf8;--fg:#1b1a17;--soft:#5f5c54;--rule:#d9d6cc;--paper:url(images/paper/paper-c-wide.jpg);--paper-tall:url(images/paper/paper-c-tall.jpg);--blend:multiply;--grain:.85}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]){--bg:#17120f;--fg:#ebe2d3;--soft:#a3957f;--paper:url(images/paper/paper-c-wide-dark.jpg);--paper-tall:url(images/paper/paper-c-tall-dark.jpg);--blend:screen;--grain:.42}
+  :root{--bg:#17120f;--fg:#ebe2d3;--soft:#a3957f;--rule:#3a3029;--paper:url(images/paper/paper-c-wide-dark.jpg);--paper-tall:url(images/paper/paper-c-tall-dark.jpg);--blend:screen;--grain:.42}
 }
 
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg)}
-body{position:relative;color:var(--fg);font-family:"Archivo Narrow",Arial Narrow,sans-serif;font-size:15px;line-height:1.3;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip;transition:background-color .3s,color .3s}
+body{position:relative;color:var(--fg);font-family:"Archivo Narrow",Arial Narrow,sans-serif;font-size:15px;line-height:1.3;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip}
+body:has(dialog[open]){overflow:hidden}
 a,button{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
 /* the paper texture is printed on the page itself, so it scrolls with the content */
-body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:var(--grain);mix-blend-mode:var(--blend);background:var(--paper) center/100% 100% no-repeat}
-@media (max-aspect-ratio:1/1){body::before{background-image:var(--paper-tall)}}
+body::before,dialog::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:var(--grain);mix-blend-mode:var(--blend);background:var(--paper) center/100% 100% no-repeat}
+@media (max-aspect-ratio:1/1){body::before,dialog::before{background-image:var(--paper-tall)}}
 header,footer{position:relative;z-index:1}
 main{position:relative}
 
-/* label rows: an upright line with an italic line under it */
-.row{display:grid;grid-template-columns:1.1fr .9fr .9fr 1.6fr;gap:16px;padding:30px clamp(24px,3.4vw,52px)}
-.row>*{min-width:0}
-.row span,.row a{display:block}
-.row i{display:block;font-style:italic;color:var(--soft)}
-.row .end{text-align:right}
-.row a{transition:opacity .2s}
-.row a:hover{opacity:.6}
-.row a:focus-visible,.mode:focus-visible{outline:1px dashed currentColor;outline-offset:3px}
-.row b{font-weight:400;font-family:"Special Elite",monospace;font-size:12px;color:var(--soft);margin-right:6px}
-.inline{display:inline!important}
-.mode{font:inherit;font-style:italic;color:var(--soft);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid currentColor}
-.mode:hover{color:var(--fg)}
+/* top and bottom rows */
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:28px clamp(22px,3.4vw,52px)}
+.small{font-size:13px;color:var(--soft);letter-spacing:.02em}
+.btn{font-size:15px;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid transparent;transition:border-color .2s,opacity .2s}
+.btn:hover{border-bottom-color:currentColor}
+.btn:focus-visible,.nav a:focus-visible,.x:focus-visible,.list a:focus-visible{outline:1px dashed currentColor;outline-offset:4px}
+.nav{display:flex;gap:clamp(22px,5vw,72px)}
+.nav a{letter-spacing:.04em;transition:opacity .2s}
+.nav a:hover{opacity:.6}
+.nav b{font-weight:400;font-family:"Special Elite",monospace;font-size:12px;color:var(--soft);margin-right:6px}
 
-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:16px 24px 24px;text-align:center}
-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 24px 28px;text-align:center}
 /* the taped photocopy */
 .por{position:relative;margin:0;width:clamp(150px,15vw,200px);transform:rotate(-1.5deg);filter:drop-shadow(0 1px 1px rgba(30,20,10,.18)) drop-shadow(0 6px 10px rgba(30,20,10,.12))}
 .por img{display:block;width:100%;height:auto}
 .tape{position:absolute;left:50%;top:-9px;width:62px;height:18px;margin-left:-31px;transform:rotate(3deg);background:rgba(222,208,170,.78);z-index:2;
   clip-path:polygon(0 10%,5% 0,9% 12%,14% 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,10% 100%,6% 88%,2% 100%,0 90%,3% 55%,0 30%)}
+/* his name, handwritten (Zeyada stands in until his own handwriting is scanned) */
+h1{margin:10px 0 0;font-family:"Zeyada",cursive;font-weight:400;font-size:clamp(44px,4.2vw,60px);line-height:1.05;transform:rotate(-2deg)}
+.bio{margin:20px 0 0;max-width:30em;text-transform:uppercase;font-size:14px;line-height:1.4;letter-spacing:.02em;text-wrap:balance;color:var(--soft)}
 
-.bio{margin:0;max-width:30em;text-transform:uppercase;font-size:14.5px;line-height:1.38;letter-spacing:.02em;text-wrap:balance}
-.bio em{font-style:italic}
-.bio+.bio{margin-top:-18px;color:var(--soft)}
-
-/* gentle arrival */
+/* About and Contact: a sheet of the same paper */
+dialog{position:fixed;color:var(--fg);background:var(--bg);border:0;padding:0;overflow:auto;max-height:100svh}
+dialog::backdrop{background:rgba(20,16,12,.38)}
+dialog>*{position:relative;z-index:1}
+#about{margin:0 0 0 auto;height:100svh;width:min(620px,100vw);box-shadow:-10px 0 30px rgba(0,0,0,.18)}
+#contact{margin:auto 0 0 auto;width:min(380px,100vw);box-shadow:-6px -6px 24px rgba(0,0,0,.16)}
+.sheet{padding:28px clamp(22px,4vw,44px) 44px}
+.sheet-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px}
+.x{font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.sheet h2{margin:0;font-family:"Zeyada",cursive;font-weight:400;font-size:40px;line-height:1}
+.sheet h3{margin:30px 0 8px;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.sheet p{margin:0 0 12px;font-size:16.5px;line-height:1.55;max-width:36em;text-wrap:pretty}
+.sheet p small{display:block;color:var(--soft);font-size:14px}
+.sheet a.u{border-bottom:1px solid var(--rule)}
+.sheet a.u:hover{border-color:currentColor}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.list li{border-bottom:1px solid var(--rule)}
+.list a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-size:16px}
+.list a span{color:var(--soft);font-size:14px}
+.list a:hover{opacity:.65}
 @media (prefers-reduced-motion:no-preference){
+  #about[open]{animation:slide .35s cubic-bezier(.2,.7,.2,1)}
+  #contact[open]{animation:rise .3s cubic-bezier(.2,.7,.2,1)}
+  @keyframes slide{from{transform:translateX(30px);opacity:0}}
+  @keyframes rise{from{transform:translateY(20px);opacity:0}}
   .por{animation:drop .8s cubic-bezier(.2,.7,.2,1) both}
-  .bio{animation:fade .9s ease .25s both}.bio+.bio{animation-delay:.4s}
+  h1,.bio{animation:fade .9s ease .25s both}.bio{animation-delay:.4s}
   @keyframes drop{from{opacity:0;transform:translateY(-10px) rotate(-4deg)}}
   @keyframes fade{from{opacity:0}}
 }
 
 @media (max-width:760px){
-  .row{grid-template-columns:1fr 1fr;row-gap:14px;padding:20px}
-  .row .end{text-align:left}
-  .row .r2{text-align:right}
-  main{gap:26px;padding:28px 20px}
+  .row{padding:20px}
+  footer.row{flex-wrap:wrap;row-gap:14px}
+  .nav{gap:18px}
+  .nav b{display:none}
+  main{padding:20px}
   .por{width:min(46vw,190px)}
-  .bio{font-size:13.5px}
+  h1{font-size:38px}
+  .bio{font-size:13px}
 }
 </style>
 </head>
 <body>
 <header class="row">
-  <a href="index.html" aria-current="page"><span>THARAN</span><i>Sathyadass</i></a>
-  <span class="r2"><span>Artist</span><i>Entrepreneur, Photographer</i></span>
-  <span><span>Kothanur</span><i>Bangalore, India</i></span>
-  <span class="end r2"><a href="mailto:tharan.y.sathyadass@gmail.com">tharan.y.sathyadass@gmail.com</a><a href="https://www.instagram.com/th.sathyadass" target="_blank" rel="noopener"><i>instagram / th.sathyadass</i></a></span>
+  <span class="small">Kothanur, Bangalore, India</span>
+  <button class="btn" type="button" data-open="about" aria-haspopup="dialog">About</button>
 </header>
 
 <main>
-  <h1>Tharan Sathyadass</h1>
   <figure class="por"><span class="tape" aria-hidden="true"></span><img src="images/portrait/tharan-print.webp" alt="Portrait of Tharan Sathyadass" width="618" height="764"></figure>
-  <p class="bio">Tharan Sathyadass is a Bangalore-based Indian artist and photographer whose practice centres on capturing the relationship between <em>people</em> and their <em>surroundings</em>.</p>
-  <p class="bio">His photojournals have been published by the Museum of Art &amp; Photography. He co-founded Kothanur Run Club and founded The ArtWave.</p>
+  <h1>Tharan Sathyadass</h1>
+  <p class="bio">A Bangalore-based Indian artist and photographer whose practice centres on the relationship between people and their surroundings.</p>
 </main>
 
 <footer class="row">
-  <a href="art.html"><span><b>01</b>ART</span><i>Charcoal, ink &amp; watercolour</i></a>
-  <a class="r2" href="photos.html"><span><b>02</b>PHOTOGRAPHY</span><i>People &amp; their surroundings</i></a>
-  <a href="run-club.html"><span><b>03</b>WORK</span><i>Run club, ArtWave &amp; press</i></a>
-  <span class="end r2"><span><a class="inline" href="https://www.behance.net/tharansathyad" target="_blank" rel="noopener">Behance</a> &middot; <a class="inline" href="https://www.linkedin.com/in/tharan-sathyadass-37b19a311" target="_blank" rel="noopener">LinkedIn</a></span><i>&copy; 2026 &middot; <button class="mode" id="mode" type="button">dark</button></i></span>
+  <nav class="nav" aria-label="Sections">
+    <a href="art.html"><b>01</b>ART</a>
+    <a href="photos.html"><b>02</b>PHOTOGRAPHY</a>
+    <a href="run-club.html"><b>03</b>WORK</a>
+  </nav>
+  <button class="btn" type="button" data-open="contact" aria-haspopup="dialog">Contact</button>
 </footer>
+
+<dialog id="about" aria-labelledby="about-h">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="about-h">About</h2><button class="x" type="button" data-close>Close</button></div>
+    <p>Tharan Sathyadass is a Bangalore-based Indian artist and photographer whose practice centres on capturing the relationship between people and their surroundings. Through a thoughtful and immersive approach, he documents everyday spaces, communities and shifting landscapes. Primarily working in travel photography along with interdisciplinary visual art, his work blends storytelling with artistic interpretation, highlighting mood, memory, emotions and the subtle narrative of space.</p>
+    <p>Rooted in real, unfiltered environments rather than staged frames, his photographs come from the streets, travels, rural terrain, youth cultures, and fleeting everyday encounters. With a background deeply connected to sport and outdoor life, he brings a heightened awareness of movement, posture and spatial relationships, giving his work an honesty and physical presence where humans, energy and environments coexist.</p>
+    <p>His photojournals have been published by the Museum of Art &amp; Photography (MAP), positioning his practice within conversations on visual culture and contemporary image-making.</p>
+    <p>Alongside his artistic work, Tharan is actively involved in cultivating community-driven creative spaces. He is a co-founder of Kothanur Run Club, a youth-led social fitness collective that brings people together through large-scale community runs and shared movement. He also founded The ArtWave, a platform dedicated to hosting workshops and exhibitions that support local and emerging artists, encouraging collaboration and wider visibility. Together, these initiatives strengthen his engagement with collective energy, rhythm, and the dynamics of human connection, which in turn continues to shape his visual practice.</p>
+    <p>Tharan continues to develop a body of work that connects art, environment, and human experience. Through an intuitive visual language, he observes, documents, and thoughtfully reflects the worlds he moves through, capturing moments that linger beyond the frame.</p>
+
+    <h3>Projects</h3>
+    <p><strong>Kothanur Run Club.</strong> Co-founded by Tharan, this youth-led social fitness club brings together large communities through movement, culture and shared experience. It has organised large-scale runs and continues to build a fitness community rooted in connection rather than competition.</p>
+    <p><strong>The ArtWave.</strong> A creative platform led and co-owned by Tharan that organises workshops and exhibitions for local and emerging artists, creating accessible spaces for collaboration, visibility and creative exchange.</p>
+
+    <h3>Published</h3>
+    <p><a class="u" href="https://www.pulse-map.in/volume-6-photography/a-taste-of-everywhere" target="_blank" rel="noopener">A Taste of Everywhere</a><small>Photojournal, Museum of Art &amp; Photography (MAP), Pulse vol. 6</small></p>
+    <p><a class="u" href="https://www.pulse-map.in/volume-3/photography/lives-on-mall-road" target="_blank" rel="noopener">Lives on Mall Road</a><small>Photojournal, Museum of Art &amp; Photography (MAP), Pulse vol. 3</small></p>
+    <p><a class="u" href="https://www.indulgexpress.com/events/bangalore/2025/Oct/10/this-weekend-run-club-traces-how-a-small-jog-with-friends-turned-kothanur-into-the-place-to-be" target="_blank" rel="noopener">Putting Kothanur on the map</a><small>Kothanur Run Club feature, Indulge Express, October 2025</small></p>
+  </div>
+</dialog>
+
+<dialog id="contact" aria-labelledby="contact-h">
+  <div class="sheet">
+    <div class="sheet-head"><h2 id="contact-h">Contact</h2><button class="x" type="button" data-close>Close</button></div>
+    <p>For commissions and prints, write to Tharan directly.</p>
+    <ul class="list">
+      <li><a href="mailto:tharan.y.sathyadass@gmail.com">tharan.y.sathyadass@gmail.com <span>email</span></a></li>
+      <li><a href="https://www.instagram.com/th.sathyadass" target="_blank" rel="noopener">@th.sathyadass <span>art</span></a></li>
+      <li><a href="https://www.instagram.com/tharansathyadass" target="_blank" rel="noopener">@tharansathyadass <span>instagram</span></a></li>
+      <li><a href="https://www.behance.net/tharansathyad" target="_blank" rel="noopener">Behance <span>tharansathyad</span></a></li>
+      <li><a href="https://www.linkedin.com/in/tharan-sathyadass-37b19a311" target="_blank" rel="noopener">LinkedIn <span>tharan-sathyadass</span></a></li>
+    </ul>
+  </div>
+</dialog>
 
 <script>
 (function(){
-  var r=document.documentElement,b=document.getElementById('mode'),mq=matchMedia('(prefers-color-scheme: dark)');
-  function cur(){return r.getAttribute('data-theme')||(mq.matches?'dark':'light')}
-  function label(){var d=cur()==='dark';b.textContent=d?'light mode':'dark mode';b.setAttribute('aria-label','Switch to '+(d?'light':'dark')+' mode')}
-  b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label()});
-  if(mq.addEventListener)mq.addEventListener('change',label);
-  label();
+  var opener=null;
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click',function(){var d=document.getElementById(b.dataset.open);opener=b;d.showModal();var x=d.querySelector('[data-close]');if(x)x.focus()});
+  });
+  document.querySelectorAll('dialog').forEach(function(d){
+    d.addEventListener('click',function(e){if(e.target===d){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+    d.querySelector('[data-close]').addEventListener('click',function(){d.close()});
+    d.addEventListener('close',function(){if(opener)opener.focus()});
+  });
+  if(location.hash==='#about'||location.hash==='#contact')document.querySelector('[data-open="'+location.hash.slice(1)+'"]').click();
 })();
 </script>
 </body>
