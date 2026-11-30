@@ -6,7 +6,7 @@
 <title>Tharan Sathyadass</title>
 <meta name="description" content="Tharan Sathyadass, artist and photographer from Kothanur, Bangalore.">
 <script>
-/* preview only: pick the palette from ?p=white|sand|clay|ochre|sage|laterite|umber */
+/* preview only: pick the palette from ?p=white|sand|clay|ochre|sage|laterite|umber|soot */
 (function(){var p=new URLSearchParams(location.search).get('p');if(p)document.documentElement.setAttribute('data-p',p)})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,13 +16,14 @@
 /* ---------- palettes: one layout, only colour changes ----------
    --bg page, --fg text, --soft secondary text, --rule hairlines, --accent crayon/underline,
    --card paper card behind the drawing on dark grounds */
-html{--bg:#fafaf8;--fg:#1b1a17;--soft:#5f5c54;--rule:#dcdad2;--accent:#d6342a;--card:transparent;--chrome:#1b1a17;--grain:.55}
-html[data-p=sand]    {--bg:#ece4d4;--fg:#2a241c;--soft:#6e6352;--rule:#d3c7b0;--accent:#a4572c;--chrome:#2a241c;--grain:.35}
-html[data-p=clay]    {--bg:#dcc0a6;--fg:#2e1e14;--soft:#6b4d38;--rule:#c4a588;--accent:#8c3a1c;--chrome:#2e1e14;--grain:.4}
-html[data-p=ochre]   {--bg:#d9ab55;--fg:#2b1f0d;--soft:#5e4520;--rule:#bf9441;--accent:#7a2e14;--chrome:#2b1f0d;--grain:.4}
-html[data-p=sage]    {--bg:#cfd0bb;--fg:#23271c;--soft:#555b47;--rule:#b5b79e;--accent:#8a4a22;--chrome:#23271c;--grain:.35}
-html[data-p=laterite]{--bg:#8c3f27;--fg:#f3e6d2;--soft:#e0bfa4;--rule:#a65a3f;--accent:#f0c46a;--card:#efe6d6;--chrome:#f3e6d2;--grain:.45}
-html[data-p=umber]   {--bg:#2c241e;--fg:#ede4d6;--soft:#b3a691;--rule:#463a30;--accent:#c9773d;--card:#ebe4d6;--chrome:#ede4d6;--grain:.4}
+html{--bg:#fafaf8;--fg:#1b1a17;--soft:#5f5c54;--rule:#dcdad2;--accent:#d6342a;--card:transparent;--chrome:#1b1a17;--grain:1}
+html[data-p=sand]    {--bg:#ece4d4;--fg:#2a241c;--soft:#6e6352;--rule:#d3c7b0;--accent:#a4572c;--chrome:#2a241c;--grain:1}
+html[data-p=clay]    {--bg:#dcc0a6;--fg:#2e1e14;--soft:#6b4d38;--rule:#c4a588;--accent:#8c3a1c;--chrome:#2e1e14;--grain:1}
+html[data-p=ochre]   {--bg:#d9ab55;--fg:#2b1f0d;--soft:#5e4520;--rule:#bf9441;--accent:#7a2e14;--chrome:#2b1f0d;--grain:1}
+html[data-p=sage]    {--bg:#cfd0bb;--fg:#23271c;--soft:#555b47;--rule:#b5b79e;--accent:#8a4a22;--chrome:#23271c;--grain:1}
+html[data-p=laterite]{--bg:#8c3f27;--fg:#f3e6d2;--soft:#e0bfa4;--rule:#a65a3f;--accent:#f0c46a;--card:#efe6d6;--chrome:#f3e6d2;--grain:1}
+html[data-p=umber]   {--bg:#2c241e;--fg:#ede4d6;--soft:#b3a691;--rule:#463a30;--accent:#c9773d;--card:#ebe4d6;--chrome:#ede4d6;--grain:1}
+html[data-p=soot]    {--bg:#17120f;--fg:#ebe2d3;--soft:#a3957f;--rule:#2f2620;--accent:#b5603a;--card:#e8e0d1;--chrome:#ebe2d3;--grain:1}
 
 html,body{background:var(--bg)}
 body.home{color:var(--fg);--ink-soft:var(--soft);--line:var(--rule);--paper:var(--bg);--red:var(--accent);min-height:100vh;min-height:100svh}
@@ -32,10 +33,12 @@ body.home{color:var(--fg);--ink-soft:var(--soft);--line:var(--rule);--paper:var(
 .home .pin a{border-color:currentColor}
 .home .menu-btn:focus-visible{outline-color:var(--chrome)}
 .home .menu{color:var(--fg)}
-/* faint paper grain on the earthy grounds (none on white) */
-body.home::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain);mix-blend-mode:multiply;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .24  0 0 0 0 .16  0 0 0 -1.2 .75'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
-html[data-p=laterite] body.home::before,html[data-p=umber] body.home::before{mix-blend-mode:soft-light}
+/* rough paper: fine tooth + uneven fibre mottling (::before) and loose specks (::after) */
+body.home::before,body.home::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain)}
+body.home::before{mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25  0 0 0 0 .2  0 0 0 0 .14  0 0 0 -1.3 .85'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .03' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .32  0 0 0 0 .22  0 0 0 -2.4 1.25'/%3E%3C/filter%3E%3Crect width='640' height='640' filter='url(%23m)' opacity='.38'/%3E%3C/svg%3E")}
+body.home::after{mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='1' seed='21' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15  0 0 0 0 .12  0 0 0 0 .1  0 0 0 16 -11.2'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23s)' opacity='.8'/%3E%3C/svg%3E")}
+html[data-p=laterite] body.home::before,html[data-p=umber] body.home::before,html[data-p=soot] body.home::before{mix-blend-mode:soft-light}
+html[data-p=laterite] body.home::after,html[data-p=umber] body.home::after,html[data-p=soot] body.home::after{mix-blend-mode:screen;opacity:.6;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='1' seed='33' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95  0 0 0 0 .9  0 0 0 0 .82  0 0 0 16 -11.2'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23s)' opacity='.8'/%3E%3C/svg%3E")}
 
 .home main{position:relative;z-index:1}
 .intro{display:grid;grid-template-columns:1fr;gap:40px;padding-top:110px;padding-bottom:110px}
@@ -65,7 +68,7 @@ html[data-p=laterite] body.home::before,html[data-p=umber] body.home::before{mix
 /* one drawing, cut out, sitting on the ground (on a paper card on dark grounds) */
 .piece{margin:0;justify-self:center;width:min(78vw,360px)}
 .piece .card{background:var(--card);transition:transform .4s ease}
-html[data-p=laterite] .piece .card,html[data-p=umber] .piece .card{padding:22px 22px 26px;box-shadow:0 2px 3px rgba(0,0,0,.25),0 18px 34px rgba(0,0,0,.25);transform:rotate(1.2deg)}
+html[data-p=laterite] .piece .card,html[data-p=umber] .piece .card,html[data-p=soot] .piece .card{padding:22px 22px 26px;box-shadow:0 2px 3px rgba(0,0,0,.25),0 18px 34px rgba(0,0,0,.25);transform:rotate(1.2deg)}
 .piece img{width:100%;height:auto;mix-blend-mode:multiply}
 .piece figcaption{font-family:var(--f-type);font-size:13px;color:var(--soft);margin-top:14px}
 
@@ -143,7 +146,7 @@ html[data-p=laterite] .piece .card,html[data-p=umber] .piece .card{padding:22px 
 <nav class="pal" aria-label="Preview colours" id="pal"></nav>
 <script>
 (function(){
-  var P=[['white','#fafaf8'],['sand','#ece4d4'],['clay','#dcc0a6'],['ochre','#d9ab55'],['sage','#cfd0bb'],['laterite','#8c3f27'],['umber','#2c241e']];
+  var P=[['white','#fafaf8'],['sand','#ece4d4'],['clay','#dcc0a6'],['ochre','#d9ab55'],['sage','#cfd0bb'],['laterite','#8c3f27'],['umber','#2c241e'],['soot','#17120f']];
   var cur=document.documentElement.getAttribute('data-p'),nav=document.getElementById('pal');
   if(new URLSearchParams(location.search).has('shot'))document.body.classList.add('shot');
   P.forEach(function(p){var a=document.createElement('a');a.href='?p='+p[0];a.innerHTML='<span style="background:'+p[1]+'"></span><em>'+p[0]+'</em>';if(p[0]===cur)a.setAttribute('aria-current','true');nav.appendChild(a)});
