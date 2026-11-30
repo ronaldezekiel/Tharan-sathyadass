@@ -37,11 +37,13 @@ body.home{color:var(--fg);--ink-soft:var(--soft);--line:var(--rule);--paper:var(
    soft grain, a dirty edge frame and border line, a fold crease, a charcoal smudge, dust,
    scuffs and a faint pencil loop. Multiplied onto light grounds; a light version is screened
    onto dark grounds. */
-body.home::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain);mix-blend-mode:multiply;
+body.home{position:relative}
+/* the texture is printed on the page itself: it covers the whole document and scrolls with the content */
+body.home::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:var(--grain);mix-blend-mode:multiply;
   background:url(paper/paper-wide.jpg) center/100% 100% no-repeat}
-@media (max-aspect-ratio:1/1){body.home::before{background-image:url(paper/paper-tall.jpg)}}
+@media (max-aspect-ratio:1/1){body.home::before{background-image:url(paper/paper-long.jpg)}}
 html[data-p=laterite] body.home::before,html[data-p=umber] body.home::before,html[data-p=soot] body.home::before{mix-blend-mode:screen;opacity:.42;background-image:url(paper/paper-wide-dark.jpg)}
-@media (max-aspect-ratio:1/1){html[data-p=laterite] body.home::before,html[data-p=umber] body.home::before,html[data-p=soot] body.home::before{background-image:url(paper/paper-tall-dark.jpg)}}
+@media (max-aspect-ratio:1/1){html[data-p=laterite] body.home::before,html[data-p=umber] body.home::before,html[data-p=soot] body.home::before{background-image:url(paper/paper-long-dark.jpg)}}
 
 .home main{position:relative;z-index:1}
 .intro{display:grid;grid-template-columns:1fr;gap:40px;padding-top:110px;padding-bottom:110px}
@@ -91,9 +93,6 @@ html[data-p=laterite] .piece .card,html[data-p=umber] .piece .card,html[data-p=s
 .pal a span{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.5)}
 .pal a[aria-current]{background:rgba(255,255,255,.18)}
 .shot .pal{display:none}
-body.home.shot{position:relative}
-body.home.shot::before{position:absolute}
-@media (max-aspect-ratio:1/1){body.home.shot::before{background-image:url(paper/paper-long.jpg)}html[data-p=laterite] body.home.shot::before,html[data-p=umber] body.home.shot::before,html[data-p=soot] body.home.shot::before{background-image:url(paper/paper-long-dark.jpg)}}
 @media (max-width:719px){.pal a{padding:4px}.pal a em{display:none}}
 </style>
 </head>
