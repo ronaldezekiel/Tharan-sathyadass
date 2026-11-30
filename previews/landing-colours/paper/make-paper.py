@@ -4,7 +4,7 @@ def blurnoise(rng,w,h,scale,blur):
     a=rng.random((max(2,h//scale),max(2,w//scale))).astype(np.float32)
     im=Image.fromarray((a*255).astype(np.uint8)).resize((w,h),Image.BICUBIC).filter(ImageFilter.GaussianBlur(blur))
     return np.asarray(im,np.float32)/255
-def make(w,h,seed,out):
+def make(w,h,seed,out,lay='split'):
     rng=np.random.default_rng(seed)
     dark=np.zeros((h,w),np.float32)   # 0 = clean, 1 = full black
     # mottle + grain
@@ -45,7 +45,9 @@ def make(w,h,seed,out):
     for a,b in zip(pts,pts[1:]): d.line([a,b],fill=int(rng.uniform(15,40)),width=1)
     # pencil loop (faint, wobbly rounded shape)
     lx,ly=w*.76,h*.13; rw,rh=w*.13,h*.075
+    if lay=='centre': lx,ly,rw,rh=w*.8,h*.36,w*.08,h*.07
     if h>w: lx,ly,rw,rh=w*.62,h*.6,w*.3,h*.035
+    if h>w and lay=='centre': lx,ly,rw,rh=w*.82,h*.66,w*.12,h*.02
     t=np.linspace(0,2*np.pi,260); r=1+0.06*np.sin(3*t+1)+rng.normal(0,.004,t.size).cumsum()*.15
     px=lx+rw*np.cos(t)*r*np.abs(np.cos(t))**-.35*.75; py=ly+rh*np.sin(t)*r
     px=lx+rw*np.sign(np.cos(t))*np.abs(np.cos(t))**.55*r; py=ly+rh*np.sign(np.sin(t))*np.abs(np.sin(t))**.55*r
@@ -68,6 +70,7 @@ def make(w,h,seed,out):
     # charcoal smudges: soft smeared blobs with a little texture
     spots=[(w*.86,h*.08,w*.05,h*.05)] if w>h else [(w*.62,h*.035,w*.13,h*.018)]
     spots.append((w*.7,h*.91,w*.035,h*.03) if w>h else (w*.2,h*.94,w*.07,h*.01))
+    if lay=='centre': spots=[(w*.2,h*.3,w*.045,h*.045),(w*.82,h*.7,w*.03,h*.03)] if w>h else [(w*.12,h*.42,w*.08,h*.012),(w*.86,h*.8,w*.06,h*.01)]
     for (sx,sy,sw,sh) in spots:
         g=np.exp(-(((xx-sx)/sw)**2+((yy-sy)/sh)**2)*1.3)
         tex=blurnoise(rng,w,h,5,1.4)*.7+blurnoise(rng,w,h,18,4)*.5
@@ -81,4 +84,5 @@ def make(w,h,seed,out):
     Image.fromarray(((1-dark)*255).astype(np.uint8)).save(out+'.jpg',quality=82)
     Image.fromarray((dark*255).astype(np.uint8)).save(out+'-dark.jpg',quality=82)
 D=sys.argv[1]
-make(1600,1000,3,D+'/paper-wide'); make(900,1950,5,D+'/paper-tall'); make(900,3000,7,D+'/paper-long')
+make(1600,1000,3,D+'/paper-wide'); make(900,3000,7,D+'/paper-long')
+make(1600,1000,13,D+'/paper-c-wide','centre'); make(900,1950,17,D+'/paper-c-tall','centre')
