@@ -23,6 +23,8 @@
     if (w.cut) f.style.setProperty('--span', w.span || 4);
     f.dataset.full = w.cut ? 'images/works/cut/' + base + '.png' : 'images/works/' + w.file;
     f.dataset.cap = cap + (meta ? ' (' + meta + ')' : '');
+    if (w.process && w.process.length) f.dataset.process = w.process.map(function (x) { return 'images/works/process/' + x; }).join('|');
+    if (w.series) { f.dataset.series = w.series; if (w.pick) f.dataset.pick = '1'; }
     var img = el('img');
     img.src = w.cut ? 'images/works/cut/thumb/' + base + '.png' : 'images/works/thumb/' + w.file;
     if (w.w && w.h) { img.width = w.w; img.height = w.h; }
@@ -42,6 +44,19 @@
   var lbImg = lb && lb.querySelector('img');
   var lbCap = lb && lb.querySelector('.lb-cap');
   var lbCount = lb && lb.querySelector('.lb-count');
+  /* process photos (works.js `process:[...]`): only shown for drawings that have them */
+  var lbProc = null;
+  if (lb && lbCount) {
+    lbProc = el('button', 'lb-proc mono', ''); lbProc.type = 'button'; lbProc.hidden = true;
+    lbCount.parentNode.appendChild(lbProc);
+    lbProc.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var f = gallery[cur]; if (!f || !f.dataset.process) return;
+      var st = f.dataset.process.split('|'); lbProc._st++;
+      if (lbProc._st >= st.length) { lbProc._st = -1; lbImg.src = f.dataset.full; lbProc.textContent = 'process \u00b7 ' + st.length; }
+      else { lbImg.src = st[lbProc._st]; lbProc.textContent = 'stage ' + (lbProc._st + 1) + ' / ' + st.length + ' \u2192'; }
+    });
+  }
   var last = null, cur = -1, lbTimer = 0;
 
   function show(i) {
@@ -49,6 +64,7 @@
     var f = gallery[cur];
     lbCap.textContent = f.dataset.cap || '';
     lbCount.textContent = (cur + 1) + ' / ' + gallery.length;
+    if (lbProc) { lbProc.hidden = !f.dataset.process; lbProc._st = -1; lbProc.textContent = f.dataset.process ? 'process \u00b7 ' + f.dataset.process.split('|').length : ''; }
     lbImg.classList.remove('ready');
     var token = ++show.t;
     function put() {
@@ -138,6 +154,63 @@
       if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) step(dx < 0 ? 1 : -1);
     }, { passive: true });
   }
+
+  /* ---------- photography: contact sheet view per project (toggle with prints) ---------- */
+  var ELL = ['M8 52C4 26 30 6 52 7s44 16 42 42-26 44-50 43S11 76 8 52Z', 'M10 47C9 22 33 5 55 8s40 20 37 44-27 40-50 38S11 70 10 47Z'];
+  function seed(str) { var h = 0; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return Math.abs(h); }
+  var VIEW = 'prints'; try { VIEW = localStorage.getItem('photoView') || 'prints'; } catch (e) {}
+  document.querySelectorAll('.collage.photo[data-series]').forEach(function (grid, si) {
+    var figsS = Array.prototype.slice.call(grid.querySelectorAll('figure.work'));
+    if (!figsS.length) return;
+    var head = grid.parentNode.querySelector('.series');
+    var picks = figsS.filter(function (f) { return f.dataset.pick; });
+    if (!picks.length) picks = [figsS[0], figsS[Math.floor(figsS.length / 2)]]; // provisional: Tharan to choose his picks (pick:true in works.js)
+    var sheet = el('div', 'contact'); sheet.hidden = true; sheet.setAttribute('aria-label', 'Contact sheet');
+    var start = [4, 17, 9][si % 3], row = null;
+    figsS.forEach(function (f, i) {
+      if (i % 6 === 0) { row = el('div', 'strip'); sheet.appendChild(row); }
+      var b = el('button', 'cframe'); b.type = 'button';
+      var im = el('img'); im.alt = f.querySelector('img').alt; im.loading = 'lazy'; im.src = f.querySelector('.plate > img').getAttribute('src');
+      b.appendChild(im);
+      var n = start + i; b.appendChild(el('span', 'fno', n + '  ▸' + n + 'A'));
+      if (picks.indexOf(f) > -1) {
+        b.classList.add('pick');
+        var sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('viewBox', '0 0 100 100'); sv.setAttribute('preserveAspectRatio', 'none'); sv.setAttribute('aria-hidden', 'true');
+        var pa = document.createElementNS('http://www.w3.org/2000/svg', 'path'); var sd = seed(f.dataset.full);
+        pa.setAttribute('d', ELL[sd % 2]); sv.appendChild(pa); sv.style.transform = 'rotate(' + ((sd % 9) - 4) + 'deg)';
+        b.appendChild(sv);
+      }
+      b.setAttribute('aria-label', 'Open ' + (f.dataset.cap || 'photograph') + (b.classList.contains('pick') ? ' (marked pick)' : ''));
+      b.addEventListener('click', function () { f.click(); });
+      row.appendChild(b);
+    });
+    grid.parentNode.insertBefore(sheet, grid.nextSibling);
+    var tg = el('span', 'view-toggle mono');
+    ['prints', 'contact sheet'].forEach(function (v, k) {
+      if (k) tg.appendChild(document.createTextNode(' / '));
+      var a = el('button', '', v); a.type = 'button'; a.dataset.view = v; tg.appendChild(a);
+    });
+    if (head) head.appendChild(tg);
+    grid._sheet = sheet; grid._tg = tg;
+  });
+  function setView(v) {
+    VIEW = v; try { localStorage.setItem('photoView', v); } catch (e) {}
+    document.querySelectorAll('.collage.photo[data-series]').forEach(function (g) {
+      if (!g._sheet) return; var cs = v === 'contact sheet';
+      g.hidden = cs; g._sheet.hidden = !cs; var ct = g.parentNode.querySelector('.swipe-count'); if (ct) ct.hidden = cs;
+      g._tg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === v)); });
+    });
+  }
+  document.querySelectorAll('.view-toggle button').forEach(function (b) { b.addEventListener('click', function () { setView(b.dataset.view); }); });
+  if (document.querySelector('.view-toggle')) setTimeout(function () { setView(VIEW === 'contact sheet' ? VIEW : 'prints'); }, 0);
+
+  /* ---------- art: print as a zine (one drawing per page) ---------- */
+  var zb = document.querySelector('[data-print-zine]');
+  if (zb) zb.addEventListener('click', function () {
+    var ims = Array.prototype.slice.call(document.querySelectorAll('.cut-grid img'));
+    ims.forEach(function (i) { i.loading = 'eager'; });
+    Promise.all(ims.map(function (i) { return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); })).then(function () { window.print(); });
+  });
 
   /* ---------- photocopier effect: halftone resolve under a scanner bar, riso misprint on hover ---------- */
   var works2 = Array.prototype.slice.call(document.querySelectorAll('figure.work'));

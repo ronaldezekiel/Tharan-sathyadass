@@ -286,3 +286,56 @@ body.dark-page{background:var(--dark);color:#ecebe4;--ink-soft:var(--dark-soft);
   .swipe-count{display:block;margin:14px 0 0;font-size:12px;color:var(--dark-soft);text-align:right}
   .chapter+.chapter{margin-top:80px}
 }
+
+/* ---------- Nov 30 additions: contact sheet, print zine, process ---------- */
+.view-toggle{margin-left:auto;font-size:12px;color:var(--dark-soft,#9a9284)}
+.view-toggle button{font:inherit;color:inherit;background:none;border:0;padding:2px 0;cursor:pointer;border-bottom:1px solid transparent}
+.view-toggle button[aria-pressed=true]{color:#ebe2d3;border-bottom-color:currentColor}
+.view-toggle button:focus-visible{outline:1px dashed currentColor;outline-offset:3px}
+.contact{background:#111;padding:6px 0;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.contact[hidden],.collage.photo[hidden],.swipe-count[hidden]{display:none !important}
+.strip{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:24px 14px 44px}
+.strip::before,.strip::after{content:"";position:absolute;left:8px;right:8px;height:8px;background:repeating-linear-gradient(90deg,transparent 0 7px,#d8d2c4 7px 14px,transparent 14px 24px);opacity:.5;border-radius:2px;-webkit-mask:linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0)}
+.strip::before{top:7px}.strip::after{bottom:7px}
+.cframe{position:relative;display:block;padding:0;border:0;background:#000;cursor:zoom-in;aspect-ratio:2/3}
+.cframe img{display:block;width:100%;height:100%;object-fit:cover;filter:contrast(1.05)}
+.cframe:hover img,.cframe:focus-visible img{filter:brightness(1.15)}
+.cframe:focus-visible{outline:1px dashed #e0a93c;outline-offset:3px}
+.cframe .fno{position:absolute;left:0;right:0;bottom:-17px;font:10px var(--f-type,monospace);color:#e0a93c;letter-spacing:.04em;text-align:left;white-space:nowrap;overflow:hidden}
+.cframe svg{position:absolute;inset:-12% -16%;width:132%;height:124%;overflow:visible;pointer-events:none}
+.cframe svg path{fill:none;stroke:#d23a2a;stroke-width:3.2;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.9}
+@media (max-width:599px){
+  .contact{flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(-1*var(--gutter));gap:0;scrollbar-width:none}
+  .contact::-webkit-scrollbar{display:none}
+  .strip{flex:0 0 auto;grid-template-columns:repeat(6,26vw);padding-right:0}
+  .cframe{scroll-snap-align:start}
+  .view-toggle{margin-left:0;width:100%}
+}
+.lb-proc{font-size:12px;background:none;border:0;border-bottom:1px solid currentColor;color:inherit;cursor:pointer;margin-left:14px;padding:0}
+.lb-proc[hidden]{display:none}
+
+.zine-link{margin:80px 0 0;text-align:center}
+.zine-link button{font:13px var(--f-type,monospace);background:none;border:0;border-bottom:1px solid currentColor;color:var(--ink-soft,#5f5c54);cursor:pointer;padding:0}
+.zine-link button:hover{color:var(--ink,#1b1a17)}
+.zine-cover,.zine-colophon{display:none}
+
+@media print{
+  @page{size:A5;margin:12mm}
+  html,body{background:#fff !important}
+  body *{visibility:visible}
+  .chrome-brand,.menu-btn,.menu,.pin,.foot,.lightbox,.zine-link,.sec-head,noscript,.cursor,canvas,.scan,.lay,[class*=marquee]{display:none !important}
+  nav{display:none !important}
+  main,.sec,.wrap{margin:0 !important;padding:0 !important;max-width:none !important}
+  .zine-cover{display:flex !important;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:180mm;break-after:page}
+  .zine-cover h2{font-family:"Zeyada",cursive;font-weight:400;font-size:44pt;margin:6mm 0}
+  .zine-cover p{font-size:9pt;color:#555;margin:0}
+  .cut-grid{display:block !important}
+  .cut-grid .work{display:flex !important;flex-direction:column;align-items:center;justify-content:center;width:100% !important;max-width:none !important;margin:0 !important;height:180mm;break-inside:avoid;break-after:page;transform:none !important;opacity:1 !important}
+  .cut-grid .work .plate,.cut-grid .work .frame{width:auto !important;height:auto !important;background:none !important;box-shadow:none !important}
+  .cut-grid .work img{max-height:155mm;max-width:120mm;width:auto !important;height:auto !important;clip-path:none !important;opacity:1 !important}
+  .cut-grid .work *{transform:none !important;position:static !important;margin-left:auto !important;margin-right:auto !important;left:auto !important;inset:auto !important}
+  .cut-grid .work figcaption{display:none}
+  .cut-grid .work::after{content:attr(data-cap);display:block;position:static !important;order:2;width:auto;height:auto;background:none;transform:none;margin-top:6mm;font:8.5pt "Courier Prime","Special Elite",monospace;color:#333}
+  .zine-colophon{display:flex !important;flex-direction:column;justify-content:flex-end;height:180mm;font-size:8.5pt;color:#444}
+  .zine-colophon p{margin:0 0 2mm}
+}
