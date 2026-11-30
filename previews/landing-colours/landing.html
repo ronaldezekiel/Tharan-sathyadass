@@ -16,7 +16,7 @@
 /* ---------- palettes: one layout, only colour changes ----------
    --bg page, --fg text, --soft secondary text, --rule hairlines, --accent crayon/underline,
    --card paper card behind the drawing on dark grounds */
-html{--bg:#fafaf8;--fg:#1b1a17;--soft:#5f5c54;--rule:#dcdad2;--accent:#d6342a;--card:transparent;--chrome:#1b1a17;--grain:0}
+html{--bg:#fafaf8;--fg:#1b1a17;--soft:#5f5c54;--rule:#dcdad2;--accent:#d6342a;--card:transparent;--chrome:#1b1a17;--grain:.55}
 html[data-p=sand]    {--bg:#ece4d4;--fg:#2a241c;--soft:#6e6352;--rule:#d3c7b0;--accent:#a4572c;--chrome:#2a241c;--grain:.35}
 html[data-p=clay]    {--bg:#dcc0a6;--fg:#2e1e14;--soft:#6b4d38;--rule:#c4a588;--accent:#8c3a1c;--chrome:#2e1e14;--grain:.4}
 html[data-p=ochre]   {--bg:#d9ab55;--fg:#2b1f0d;--soft:#5e4520;--rule:#bf9441;--accent:#7a2e14;--chrome:#2b1f0d;--grain:.4}
@@ -34,7 +34,7 @@ body.home{color:var(--fg);--ink-soft:var(--soft);--line:var(--rule);--paper:var(
 .home .menu{color:var(--fg)}
 /* faint paper grain on the earthy grounds (none on white) */
 body.home::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:var(--grain);mix-blend-mode:multiply;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .24  0 0 0 0 .16  0 0 0 -1.2 .75'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3  0 0 0 0 .24  0 0 0 0 .16  0 0 0 -1.2 .75'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
 html[data-p=laterite] body.home::before,html[data-p=umber] body.home::before{mix-blend-mode:soft-light}
 
 .home main{position:relative;z-index:1}
