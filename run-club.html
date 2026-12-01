@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="work-root">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,13 +17,16 @@
 <meta property="og:image:alt" content="Taped photocopy portrait of Tharan Sathyadass with his handwritten signature">
 <meta name="twitter:card" content="summary_large_image">
 <title>Work — Tharan Sathyadass</title>
+<meta name="color-scheme" content="light dark">
 <meta name="description" content="Work by Tharan Sathyadass: Kothanur Run Club, The ArtWave, and where his photography has been published.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Reenie+Beanie&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1130b">
+<link rel="stylesheet" href="styles.css?v=1201e">
 <script>
 try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')}catch(e){}
+/* same light/dark choice as the landing page (shared localStorage key) */
+(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body class="logpage">
@@ -60,13 +63,13 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.document
 
 <main class="wrap">
   <section class="sec">
-    <header class="sec-head"><h1 class="h-sec">Work</h1><span class="note">projects &amp; press</span></header>
+    <header class="sec-head"><h1 class="h-sec">Work</h1><span class="note">projects &amp; press</span><button class="mode" id="mode" type="button">dark</button></header>
 
     <div class="projects">
     <article class="project">
       <h3>Kothanur Run Club</h3>
       <p class="mono small">co-founder</p>
-      <p>Co-founded by Tharan, this social fitness club brings together large communities, inculcating movement, culture and shared experiences. Defying various societal expectations, it has organised large-scale runs and continues to build a growing fitness community rooted in connection rather than competition.</p>
+      <p>Co-founded by Tharan, this social fitness club brings large communities together around movement, culture and shared experiences. It has defied plenty of expectations along the way, organising large-scale runs and building a growing fitness community rooted in connection rather than competition.</p>
       <a class="more" href="https://instagram.com/kothanur_runclub" target="_blank" rel="noopener">@kothanur_runclub on instagram &rarr;</a>
     </article>
     <article class="project">
@@ -108,10 +111,20 @@ try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.document
       </ul>
     </div>
   </div>
-  <div class="foot-base mono small">&copy; <span data-year>2026</span> Tharan Sathyadass. All rights reserved. &middot; Bangalore <span class="foot-sign"><img class="sig" src="images/handwriting/tharan-name-ink.png" alt="Tharan Sathyadass, signature" width="620" height="255"></span></div>
+  <div class="foot-base mono small">&copy; <span data-year>2026</span> Tharan Sathyadass. All rights reserved. &middot; Bangalore <span class="foot-sign"><img class="sig sig-l" src="images/handwriting/tharan-name-ink.png" alt="Tharan Sathyadass, signature" width="620" height="255"><img class="sig sig-d" src="images/handwriting/tharan-name-chalk.png" alt="" aria-hidden="true" width="620" height="255"></span></div>
  </div>
 </footer>
 
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById('mode'),mq=matchMedia('(prefers-color-scheme: dark)');
+  function cur(){return r.getAttribute('data-theme')||(mq.matches?'dark':'light')}
+  function label(){var d=cur()==='dark';b.textContent=d?'light':'dark';b.setAttribute('aria-label','Switch to '+(d?'light':'dark')+' mode')}
+  b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}label()});
+  if(mq.addEventListener)mq.addEventListener('change',label);
+  label();
+})();
+</script>
 <script src="protect.js"></script>
 <script src="script.js?v=1130b"></script>
 </body>

@@ -237,7 +237,7 @@ body.dark-page{background:var(--dark);color:#ecebe4;--ink-soft:var(--dark-soft);
 .dark-page .scan{background:linear-gradient(to bottom,transparent,rgba(120,170,255,.25) 35%,#fff 50%,rgba(255,120,110,.22) 62%,transparent);box-shadow:0 0 12px 2px rgba(255,255,255,.4)}
 .dark-page .work.missing .plate{background:#222}
 .series:first-of-type{margin-top:0}
-.menu,.lightbox{--ink:#1b1a17;--ink-soft:#5f5c54;--line:#dcdad2;color:var(--ink)}
+.menu,.lightbox{--paper:#fafaf8;--red:#d6342a;--ink:#1b1a17;--ink-soft:#5f5c54;--line:#dcdad2;color:var(--ink)}
 .menu a:not(.menu-sub)+.menu-sub{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
 .jhead{margin:80px 0 4px;font-family:var(--f-label);font-weight:700;text-transform:uppercase;font-size:clamp(22px,5vw,30px)}
 .jintro{margin:0 0 24px;color:var(--ink-soft)}
@@ -364,3 +364,22 @@ img{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;u
 /* captions: Hindi title with a small italic English note, matched to the typewriter captions */
 .tag [lang=hi]{font-family:"Hind","Noto Sans Devanagari",sans-serif;font-size:1.02em;letter-spacing:.02em;color:inherit}
 .tag .gloss{font-style:italic;font-family:inherit;opacity:1}
+
+/* ---------- Work page: follows light/dark like the landing (switch shares its saved choice) ---------- */
+.mode{margin-left:auto;align-self:center;font:italic 14px var(--f-label);color:var(--ink-soft);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid currentColor}
+.mode:hover{color:var(--ink)}
+.mode:focus-visible{outline:1px dashed currentColor;outline-offset:4px}
+.sig-d{display:none}
+html.work-root[data-theme=dark]{--paper:#17120f;--ink:#ebe2d3;--ink-soft:#a3957f;--line:#3a3029;--red:#ec7a6f;color-scheme:dark}
+html.work-root[data-theme=dark] .foot .sig-l{display:none}
+html.work-root[data-theme=dark] .foot .sig-d{display:block}
+@media (prefers-color-scheme:dark){
+  html.work-root:not([data-theme=light]){--paper:#17120f;--ink:#ebe2d3;--ink-soft:#a3957f;--line:#3a3029;--red:#ec7a6f;color-scheme:dark}
+  html.work-root:not([data-theme=light]) .foot .sig-l{display:none}
+  html.work-root:not([data-theme=light]) .foot .sig-d{display:block}
+}
+
+/* ---------- corner labels scroll away with the first screen instead of sitting over the work ---------- */
+.chrome-brand{position:absolute}
+.pin{position:absolute;bottom:auto;top:calc(100vh - 34px);top:calc(100svh - 34px)}
+.logpage .pin{display:none} /* Work is short: its footer already carries the same lines */
