@@ -54,8 +54,14 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .por img{display:block;width:100%;height:auto}
 .tape{position:absolute;left:50%;top:-9px;width:62px;height:18px;margin-left:-31px;transform:rotate(3deg);background:rgba(222,208,170,.78);z-index:2;
   clip-path:polygon(0 10%,5% 0,9% 12%,14% 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,10% 100%,6% 88%,2% 100%,0 90%,3% 55%,0 30%)}
-/* his name, handwritten (Zeyada stands in until his own handwriting is scanned) */
-h1{margin:10px 0 0;font-family:"Zeyada",cursive;font-weight:400;font-size:clamp(44px,4.2vw,60px);line-height:1.05;transform:rotate(-2deg)}
+/* his name in his own handwriting (scanned signature, Dec 1) */
+h1{margin:4px 0 -6px;line-height:0}
+/* Tharan's own handwritten name (scan), ink on light paper, chalk on soot */
+h1 img{display:block;width:clamp(190px,17vw,250px);height:auto;margin-left:28px}
+h1 .hw-d{display:none}
+:root[data-theme=dark] h1 .hw-l{display:none}
+:root[data-theme=dark] h1 .hw-d{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h1 .hw-l{display:none}:root:not([data-theme=light]) h1 .hw-d{display:block}}
 .bio{margin:20px 0 0;max-width:30em;text-transform:uppercase;font-size:14px;line-height:1.4;letter-spacing:.02em;text-wrap:balance;color:var(--soft)}
 
 /* About and Contact: a sheet of the same paper */
@@ -96,7 +102,7 @@ dialog>*{position:relative;z-index:1}
   .nav b{display:none}
   main{padding:20px}
   .por{width:min(46vw,190px)}
-  h1{font-size:38px}
+  h1 img{width:min(56vw,210px)}
   .bio{font-size:13px}
 }
 </style>
@@ -109,7 +115,7 @@ dialog>*{position:relative;z-index:1}
 
 <main>
   <figure class="por"><span class="tape" aria-hidden="true"></span><img src="images/portrait/tharan-print.webp" alt="Portrait of Tharan Sathyadass" width="618" height="764"></figure>
-  <h1>Tharan Sathyadass</h1>
+  <h1><img class="hw-l" src="images/handwriting/tharan-name-ink.png" alt="Tharan Sathyadass" width="760" height="439"><img class="hw-d" src="images/handwriting/tharan-name-chalk.png" alt="" aria-hidden="true" width="760" height="439"></h1>
   <p class="bio">A Bangalore-based Indian artist and photographer whose practice centres on the relationship between people and their surroundings.</p>
 </main>
 
