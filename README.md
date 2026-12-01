@@ -27,6 +27,9 @@ Optional `link: { href, label }` for press links. Each entry has its own anchor,
 ## Interactivity (vanilla JS/CSS, `script.js` + `styles.css`)
 Calm by design: gentle fade-up reveals; "Photocopier" effect on every artwork/photo: it resolves from coarse halftone dots under a scanner light bar when it first enters view, and on mouse hover (or keyboard focus) shows a subtle riso misprint (red/blue/green offset 3-4px, snaps back). The halftone needs canvas pixel access, so it works over http(s) (GitHub Pages); over file:// it falls back to a plain fade. Plain lightbox (paper backdrop, prev/next/arrow keys/swipe, caption, counter). Accents: crayon underline per heading, handwriting, signature, "+" menu, pinned corner bits. `prefers-reduced-motion` turns the effects off.
 
+## Art page: pannable sheet — `pan.js`
+The drawings lie on one big sheet (2D pan like a map): drag / swipe / trackpad / arrow keys to move, pinch, ctrl+wheel, double-click or +/- to zoom, mini map and "start" button bottom corners. Positions and sizes are in `PLACE` at the top of `pan.js` (x, y, width in sheet pixels, tilt). Pan is limited to the sheet edge. Without JS the page falls back to the plain grid; printing still gives the A5 zine.
+
 ## Publish on GitHub Pages
 1. Push this folder to a GitHub repository (the `.nojekyll` file must stay).
 2. Repo Settings, Pages, Source: "Deploy from a branch", pick `main` and `/ (root)` (or the folder holding `index.html`).
