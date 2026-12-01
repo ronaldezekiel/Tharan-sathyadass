@@ -358,3 +358,7 @@ body.dark-page{background:var(--dark);color:#ecebe4;--ink-soft:var(--dark-soft);
 
 /* casual-save deterrents */
 img{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* captions: Hindi title with a small italic English note, matched to the typewriter captions */
+.tag [lang=hi]{font-family:"Hind","Noto Sans Devanagari",sans-serif;font-size:1.02em;letter-spacing:.02em;color:inherit}
+.tag .gloss{font-style:italic;font-family:inherit;opacity:1}

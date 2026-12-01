@@ -11,11 +11,13 @@
   /* ---------- gallery (from works.js) ---------- */
   var works = window.WORKS || [];
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var counts = {}; // catalogue numbers run 001, 002, ... within each section
   works.forEach(function (w, i) {
     var host = document.querySelector(w.series ? '.collage[data-series="' + w.series + '"]' : '.collage[data-section="' + w.section + '"]');
     if (!host) return;
     var title = w.title || 'Untitled';
-    var cap = 'No. ' + pad(i + 2) + (w.section === 'photography' ? '' : ' \u2014 ' + title); // No. 001 is the hero; photos show the number only
+    var no = counts[w.section] = (counts[w.section] || 0) + 1;
+    var cap = 'No. ' + pad(no) + (w.section === 'photography' ? '' : ' \u2014 ' + title + (w.gloss ? ' (' + w.gloss + ')' : '')); // photos show the number only
     var meta = [w.year, w.medium].filter(Boolean).join(', ');
     var base = w.file.replace(/\.jpg$/, '');
     var f = el('figure', 'work ' + (w.cut ? 'cutout art' : 'photo'));
@@ -33,7 +35,14 @@
     var box = el('div', 'frame plate');
     box.appendChild(img);
     f.appendChild(box);
-    f.appendChild(el('figcaption', 'tag', cap));
+    var fc = el('figcaption', 'tag');
+    if (w.section === 'photography') fc.textContent = cap;
+    else { // No. 001 \u2014 title (italic English gloss)
+      fc.appendChild(document.createTextNode('No. ' + pad(no) + ' \u2014 '));
+      var ts = el('span', '', title); if (w.lang) ts.lang = w.lang; fc.appendChild(ts);
+      if (w.gloss) { fc.appendChild(document.createTextNode(' ')); fc.appendChild(el('em', 'gloss', '(' + w.gloss + ')')); }
+    }
+    f.appendChild(fc);
     host.appendChild(f);
   });
 
