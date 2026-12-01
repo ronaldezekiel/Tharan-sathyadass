@@ -17,7 +17,7 @@ window.WORKS = [
   { id:'w50', file:'charcoal-18.jpg', section:'charcoal', title:'By the Yamuna', year:'', medium:'charcoal', w:700, h:369, cut:true, span:6 },
   { id:'w03', file:'charcoal-04.jpg', section:'charcoal', title:'The Lady', year:'', medium:'charcoal', w:531, h:700, cut:true, span:4 },
   { id:'w08', file:'charcoal-07.jpg', section:'charcoal', title:'\u0917\u093e\u092f', gloss:'cow', lang:'hi', year:'', medium:'ink', w:481, h:700, cut:true, span:3 }, // Hindi for cow; gloss shows in italics next to it
-  { id:'w11', file:'charcoal-11.jpg', section:'charcoal', title:'Wolomoloo', year:'', medium:'watercolour', w:530, h:700, cut:true, span:5 },
+  { id:'w11', file:'charcoal-11.jpg', section:'charcoal', title:'Woolloomooloo', year:'', medium:'watercolour', w:530, h:700, cut:true, span:5 },
   { id:'w51', file:'charcoal-19.jpg', section:'charcoal', title:'Panther', year:'', medium:'charcoal', w:700, h:499, cut:true, span:5 },
   { id:'w10', file:'charcoal-17.jpg', section:'charcoal', title:'Found (Luke 15)', year:'', medium:'print', w:700, h:479, cut:true, span:7 },
   { id:'w09', file:'charcoal-08.jpg', section:'charcoal', title:'Ralph', year:'', medium:'ink', w:527, h:700, cut:true, span:5 },

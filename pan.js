@@ -16,7 +16,7 @@
     'charcoal-18.jpg': [540, 230, 560, .6],    // By the Yamuna
     'charcoal-04.jpg': [1200, 130, 300, -.6],  // The Lady
     'charcoal-07.jpg': [1600, 110, 300, 1],    // cow
-    'charcoal-11.jpg': [130, 690, 320, -.9],   // Wolomoloo
+    'charcoal-11.jpg': [130, 690, 320, -.9],   // Woolloomooloo
     'charcoal-19.jpg': [550, 720, 440, .7],    // Panther
     'charcoal-17.jpg': [1090, 760, 420, -1],   // Found (Luke 15)
     'charcoal-08.jpg': [1600, 730, 300, .9]    // Ralph
