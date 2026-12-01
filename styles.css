@@ -291,7 +291,7 @@ body.dark-page{background:var(--dark);color:#ecebe4;--ink-soft:var(--dark-soft);
   .chapter+.chapter{margin-top:80px}
 }
 
-/* ---------- Nov 30 additions: contact sheet, print zine, process ---------- */
+/* ---------- Nov 30 additions: contact sheet, process ---------- */
 .view-toggle{margin-left:auto;font-size:12px;color:var(--dark-soft,#9a9284)}
 .view-toggle button{font:inherit;color:inherit;background:none;border:0;padding:2px 0;cursor:pointer;border-bottom:1px solid transparent}
 .view-toggle button[aria-pressed=true]{color:#ebe2d3;border-bottom-color:currentColor}
@@ -317,32 +317,6 @@ body.dark-page{background:var(--dark);color:#ecebe4;--ink-soft:var(--dark-soft);
 }
 .lb-proc{font-size:12px;background:none;border:0;border-bottom:1px solid currentColor;color:inherit;cursor:pointer;margin-left:14px;padding:0}
 .lb-proc[hidden]{display:none}
-
-.zine-link{margin:80px 0 0;text-align:center}
-.zine-link button{font:13px var(--f-type,monospace);background:none;border:0;border-bottom:1px solid currentColor;color:var(--ink-soft,#5f5c54);cursor:pointer;padding:0}
-.zine-link button:hover{color:var(--ink,#1b1a17)}
-.zine-cover,.zine-colophon{display:none}
-
-@media print{
-  @page{size:A5;margin:12mm}
-  html,body{background:#fff !important}
-  body *{visibility:visible}
-  .chrome-brand,.menu-btn,.menu,.pin,.foot,.lightbox,.zine-link,.sec-head,noscript,.cursor,canvas,.scan,.lay,[class*=marquee]{display:none !important}
-  nav{display:none !important}
-  main,.sec,.wrap{margin:0 !important;padding:0 !important;max-width:none !important}
-  .zine-cover{display:flex !important;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:180mm;break-after:page}
-  .zine-cover h2{font-family:"Zeyada",cursive;font-weight:400;font-size:44pt;margin:6mm 0}
-  .zine-cover p{font-size:9pt;color:#555;margin:0}
-  .cut-grid{display:block !important}
-  .cut-grid .work{display:flex !important;flex-direction:column;align-items:center;justify-content:center;width:100% !important;max-width:none !important;margin:0 !important;height:180mm;break-inside:avoid;break-after:page;transform:none !important;opacity:1 !important}
-  .cut-grid .work .plate,.cut-grid .work .frame{width:auto !important;height:auto !important;background:none !important;box-shadow:none !important}
-  .cut-grid .work img{max-height:155mm;max-width:120mm;width:auto !important;height:auto !important;clip-path:none !important;opacity:1 !important}
-  .cut-grid .work *{transform:none !important;position:static !important;margin-left:auto !important;margin-right:auto !important;left:auto !important;inset:auto !important}
-  .cut-grid .work figcaption{display:none}
-  .cut-grid .work::after{content:attr(data-cap);display:block;position:static !important;order:2;width:auto;height:auto;background:none;transform:none;margin-top:6mm;font:8.5pt "Courier Prime","Special Elite",monospace;color:#333}
-  .zine-colophon{display:flex !important;flex-direction:column;justify-content:flex-end;height:180mm;font-size:8.5pt;color:#444}
-  .zine-colophon p{margin:0 0 2mm}
-}
 
 /* ---------- art: pannable sheet (pan.js) ---------- */
 .art-page .sec-head{margin-bottom:26px}
@@ -374,12 +348,6 @@ body.dark-page{background:var(--dark);color:#ecebe4;--ink-soft:var(--dark-soft);
   .pan-map{width:64px}
   .pan-ui,.pan-map{bottom:12px}
   .pan-btns{gap:4px}.pan-btns button{height:34px;min-width:34px;padding:0 8px}
-}
-@media print{
-  .pan-stage{height:auto !important;overflow:visible !important;margin:0 !important;border:0 !important;touch-action:auto}
-  .pan-world{position:static !important;transform:none !important;width:auto !important;height:auto !important;box-shadow:none !important;background:none !important}
-  .pan-ui,.pan-map,.pan-hint,.pan-sign,.pan-world .reg{display:none !important}
-  .cut-grid.is-pan .cutout{position:static !important;transform:none !important;left:auto !important;top:auto !important}
 }
 
 /* mobile photo page: hide the long three-album picture strip at the top */
