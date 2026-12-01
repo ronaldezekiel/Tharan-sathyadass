@@ -1,6 +1,7 @@
 import numpy as np, sys
 from PIL import Image, ImageFilter, ImageOps, ImageDraw
 src,out_path=sys.argv[1],sys.argv[2]
+PAPER=tuple(int(x) for x in sys.argv[3].split(',')) if len(sys.argv)>3 else (246,243,236)  # border paper colour
 rng=np.random.default_rng(11)
 im=Image.open(src).convert('RGB').crop((90,215,870,1190))
 W,H=im.size
@@ -18,7 +19,7 @@ def torn_mask(w,h,amp=7,margin=6):
     top=edge(N,margin); bot=edge(N,h-margin); lef=edge(N,margin); rig=edge(N,w-margin)
     pts=[(x,top[i]) for i,x in enumerate(np.linspace(0,w,N))]+[(rig[i],y) for i,y in enumerate(np.linspace(0,h,N))]+[(x,bot[i]) for i,x in enumerate(np.linspace(w,0,N))]+[(lef[i],y) for i,y in enumerate(np.linspace(h,0,N))]
     d.polygon(pts,fill=255); return m
-paper=Image.new('RGB',(W+44,H+44),(246,243,236))
+paper=Image.new('RGB',(W+44,H+44),PAPER)
 tone=Image.merge('RGB',[g.point(lambda v:int(v*0.97+4)),g.point(lambda v:int(v*0.96+4)),g.point(lambda v:int(v*0.94+5))])
 paper.paste(tone,(22,22))
 pm=torn_mask(W+44,H+44).filter(ImageFilter.GaussianBlur(.6))

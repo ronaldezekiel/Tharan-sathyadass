@@ -52,6 +52,11 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 /* the taped photocopy */
 .por{position:relative;margin:0;width:clamp(150px,15vw,200px);transform:rotate(-1.5deg);filter:drop-shadow(0 1px 1px rgba(30,20,10,.18)) drop-shadow(0 6px 10px rgba(30,20,10,.12))}
 .por img{display:block;width:100%;height:auto}
+/* dark mode: the print sits on a dimmer, warmer paper so its border doesn't glare on soot */
+.por .por-d{display:none}
+:root[data-theme=dark] .por .por-l{display:none}
+:root[data-theme=dark] .por .por-d{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .por .por-l{display:none}:root:not([data-theme=light]) .por .por-d{display:block}}
 .tape{position:absolute;left:50%;top:-9px;width:62px;height:18px;margin-left:-31px;transform:rotate(3deg);background:rgba(222,208,170,.78);z-index:2;
   clip-path:polygon(0 10%,5% 0,9% 12%,14% 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,10% 100%,6% 88%,2% 100%,0 90%,3% 55%,0 30%)}
 /* his name in his own handwriting (scanned signature, Dec 1) */
@@ -118,7 +123,7 @@ dialog>*{position:relative;z-index:1}
 </header>
 
 <main>
-  <figure class="por"><span class="tape" aria-hidden="true"></span><img src="images/portrait/tharan-clear.webp" alt="Portrait of Tharan Sathyadass" width="618" height="764"></figure>
+  <figure class="por"><span class="tape" aria-hidden="true"></span><img class="por-l" src="images/portrait/tharan-clear.webp" alt="Portrait of Tharan Sathyadass" width="618" height="764"><img class="por-d" src="images/portrait/tharan-clear-dark.webp" alt="Portrait of Tharan Sathyadass" width="618" height="764"></figure>
   <h1><img class="hw-l" src="images/handwriting/tharan-name-ink.png" alt="Tharan Sathyadass" width="620" height="255"><img class="hw-d" src="images/handwriting/tharan-name-chalk.png" alt="" aria-hidden="true" width="620" height="255"><img class="arw hw-l" src="images/handwriting/arrow-ink.png" alt="" aria-hidden="true" width="448" height="333"><img class="arw hw-d" src="images/handwriting/arrow-chalk.png" alt="" aria-hidden="true" width="448" height="333"></h1>
   <p class="bio">A Bangalore-based Indian artist and photographer whose practice centres on the relationship between people and their surroundings.</p>
 </main>
