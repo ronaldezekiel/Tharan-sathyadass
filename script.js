@@ -15,7 +15,7 @@
     var host = document.querySelector(w.series ? '.collage[data-series="' + w.series + '"]' : '.collage[data-section="' + w.section + '"]');
     if (!host) return;
     var title = w.title || 'Untitled';
-    var cap = 'No. ' + pad(i + 2) + ' \u2014 ' + title; // No. 001 is the hero
+    var cap = 'No. ' + pad(i + 2) + (w.section === 'photography' ? '' : ' \u2014 ' + title); // No. 001 is the hero; photos show the number only
     var meta = [w.year, w.medium].filter(Boolean).join(', ');
     var base = w.file.replace(/\.jpg$/, '');
     var f = el('figure', 'work ' + (w.cut ? 'cutout art' : 'photo'));
@@ -203,14 +203,6 @@
   }
   document.querySelectorAll('.view-toggle button').forEach(function (b) { b.addEventListener('click', function () { setView(b.dataset.view); }); });
   if (document.querySelector('.view-toggle')) setTimeout(function () { setView(VIEW === 'contact sheet' ? VIEW : 'prints'); }, 0);
-
-  /* ---------- art: print as a zine (one drawing per page) ---------- */
-  var zb = document.querySelector('[data-print-zine]');
-  if (zb) zb.addEventListener('click', function () {
-    var ims = Array.prototype.slice.call(document.querySelectorAll('.cut-grid img'));
-    ims.forEach(function (i) { i.loading = 'eager'; });
-    Promise.all(ims.map(function (i) { return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); })).then(function () { window.print(); });
-  });
 
   /* ---------- photocopier effect: halftone resolve under a scanner bar, riso misprint on hover ---------- */
   var works2 = Array.prototype.slice.call(document.querySelectorAll('figure.work'));

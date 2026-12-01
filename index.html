@@ -34,6 +34,8 @@ header,footer{position:relative;z-index:1}
 main{position:relative}
 
 /* top and bottom rows */
+.copy{margin:0;padding:0 clamp(22px,3.4vw,52px) 18px;text-align:center;font-size:11px;letter-spacing:.04em;color:var(--soft)}
+img{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:28px clamp(22px,3.4vw,52px)}
 .right{display:flex;align-items:baseline;gap:22px}
 .mode{font:inherit;font-size:13px;font-style:italic;color:var(--soft);background:none;border:0;padding:0;cursor:pointer;border-bottom:1px solid currentColor}
@@ -130,12 +132,13 @@ dialog>*{position:relative;z-index:1}
 
 <footer class="row">
   <nav class="nav" aria-label="Sections">
-    <a href="art.html"><b>01</b>ART</a>
-    <a href="photos.html"><b>02</b>PHOTOGRAPHY</a>
-    <a href="run-club.html"><b>03</b>WORK</a>
+    <a href="art.html">ART</a>
+    <a href="photos.html">PHOTOGRAPHY</a>
+    <a href="run-club.html">WORK</a>
   </nav>
   <button class="btn" type="button" data-open="contact" aria-haspopup="dialog">Contact</button>
 </footer>
+<p class="copy">&copy; 2026 Tharan Sathyadass. All rights reserved.</p>
 
 <dialog id="about" aria-labelledby="about-h">
   <div class="sheet">
@@ -189,5 +192,6 @@ dialog>*{position:relative;z-index:1}
   label();
 })();
 </script>
+<script src="protect.js"></script>
 </body>
 </html>
