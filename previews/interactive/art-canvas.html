@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Art canvas</title><link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet"><style>
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:"Archivo Narrow",Arial Narrow,sans-serif}
+.bar{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:14px 18px;font-family:"Special Elite",monospace;font-size:13px;pointer-events:none}
+.hint{max-width:calc(100% - 130px);position:fixed;z-index:5;left:18px;bottom:16px;font-family:"Special Elite",monospace;font-size:12px;opacity:.7}
+.zb{position:fixed;z-index:5;right:16px;bottom:14px;display:flex;gap:8px}.zb button{width:40px;height:40px;font:20px "Special Elite",monospace;background:none;border:1px solid currentColor;color:inherit;border-radius:0;cursor:pointer}
+#vp{position:fixed;inset:0;touch-action:none;cursor:grab;outline:0}#vp.grab{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.it{position:absolute;margin:0;opacity:0;filter:contrast(3) grayscale(1) blur(3px);transition:opacity 1s,filter 1.2s}.it.in{opacity:1;filter:none}
+.it img{width:100%;height:auto;display:block;pointer-events:none}
+.it figcaption{font-family:"Special Elite",monospace;font-size:12px;margin-top:6px;opacity:.7;white-space:nowrap}
+.lab{position:absolute;font-family:"Archivo Narrow",sans-serif;text-transform:uppercase;pointer-events:none}.lab b{display:block;font-size:44px;line-height:1}.lab span{font-family:"Special Elite",monospace;font-size:14px;opacity:.7;text-transform:none}
+#ov{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(0,0,0,.88);color:#eee;font-family:"Special Elite",monospace;font-size:13px}#ov[hidden]{display:none}#ov img{max-width:92vw;max-height:80vh;background:none}
+</style></head>
+<body style="background:#fafaf8;color:#1b1a17">
+<div class="bar"><span>@th.sathyadass</span><span>option · art canvas</span></div><div id="vp" tabindex="0" role="application" aria-label="Pannable canvas of works. Arrow keys pan, plus and minus zoom" data-w="2500" data-h="1850"><div id="world"></div></div><div class="hint">drag or swipe to explore · pinch / double-tap to zoom · tap a work to open</div><div class="zb"><button id="zout" aria-label="Zoom out">&minus;</button><button id="zin" aria-label="Zoom in">+</button></div><div id="ov" hidden><img alt=""><p></p></div><script src="../../works.js"></script><script src="canvas.js"></script>
+<script>
+var L=WORKS.filter(function(w){return w.cut}),pos=[[120,200],[640,120],[1200,320],[1740,110],[260,780],[780,660],[1500,840],[1950,640],[330,1340],[960,1260]];
+var wd=[330,340,430,420,360,380,360,300,420,460];
+PAN.items(L.map(function(w,i){var k=i%10;return{x:pos[k][0],y:pos[k][1],w:wd[k],r:[-2,1.5,-1,2,-1.5,1,-2,1.5,1,-1][k],src:'../../images/works/cut/thumb/'+w.file.replace('.jpg','.png'),full:'../../images/works/cut/'+w.file.replace('.jpg','.png'),cap:'No. '+(i+2)+' — '+w.title}}));
+PAN.start(.6,1250,925);
+</script></body></html>
