@@ -333,8 +333,7 @@ body.dark-page{background:var(--dark);color:#ecebe4;--ink-soft:var(--dark-soft);
 .cut-grid.is-pan .cutout{position:absolute;width:var(--pw,300px) !important;margin:0 !important;transform:rotate(var(--tilt,0deg));transform-origin:50% 60%;justify-self:auto;cursor:zoom-in}
 .cut-grid.is-pan .cutout img{-webkit-user-drag:none;user-select:none}
 .cut-grid.is-pan .cutout:focus-visible{outline:1px dashed var(--ink-soft);outline-offset:10px}
-.cut-grid.is-pan .cutout figcaption{font-size:15px;padding-top:10px;white-space:nowrap;transition:opacity .3s}
-.pan-stage.far .cutout figcaption{opacity:0}
+.cut-grid.is-pan .cutout figcaption{font-size:calc(15px * var(--cap,1));padding-top:calc(10px * var(--cap,1));white-space:normal;line-height:1.25}
 .pan-hint{position:absolute;left:50%;top:64px;transform:translateX(-50%);margin:0;padding:5px 12px;font-size:12px;color:var(--ink-soft);background:rgba(250,250,248,.9);border:1px dashed var(--line);white-space:nowrap;pointer-events:none;transition:opacity .6s;z-index:3}
 .pan-hint.gone{opacity:0}
 .pan-ui{position:absolute;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:3}
