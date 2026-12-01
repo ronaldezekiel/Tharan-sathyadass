@@ -55,11 +55,13 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .tape{position:absolute;left:50%;top:-9px;width:62px;height:18px;margin-left:-31px;transform:rotate(3deg);background:rgba(222,208,170,.78);z-index:2;
   clip-path:polygon(0 10%,5% 0,9% 12%,14% 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,10% 100%,6% 88%,2% 100%,0 90%,3% 55%,0 30%)}
 /* his name in his own handwriting (scanned signature, Dec 1) */
-h1{margin:4px 0 -6px;line-height:0}
+h1{position:relative;margin:4px 0 -6px;line-height:0}
+h1 .arw{position:absolute;left:calc(100% + 6px);top:-38%;width:auto !important;height:150%;margin:0;pointer-events:none}
 /* Tharan's own handwritten name (scan), ink on light paper, chalk on soot */
 h1 img{display:block;width:clamp(220px,19vw,280px);height:auto;margin:6px 0 4px}
 h1 .hw-d{display:none}
 :root[data-theme=dark] h1 .hw-l{display:none}
+:root[data-theme=dark] h1 .arw.hw-d{display:block}
 :root[data-theme=dark] h1 .hw-d{display:block}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) h1 .hw-l{display:none}:root:not([data-theme=light]) h1 .hw-d{display:block}}
 .bio{margin:20px 0 0;max-width:30em;text-transform:uppercase;font-size:14px;line-height:1.4;letter-spacing:.02em;text-wrap:balance;color:var(--soft)}
@@ -102,7 +104,9 @@ dialog>*{position:relative;z-index:1}
   .nav b{display:none}
   main{padding:20px}
   .por{width:min(46vw,190px)}
-  h1 img{width:min(62vw,240px)}
+  h1{margin-right:72px}
+  h1 img{width:min(54vw,210px)}
+  h1 .arw{height:130%;top:-28%}
   .bio{font-size:13px}
 }
 </style>
@@ -115,7 +119,7 @@ dialog>*{position:relative;z-index:1}
 
 <main>
   <figure class="por"><span class="tape" aria-hidden="true"></span><img src="images/portrait/tharan-print.webp" alt="Portrait of Tharan Sathyadass" width="618" height="764"></figure>
-  <h1><img class="hw-l" src="images/handwriting/tharan-name-ink.png" alt="Tharan Sathyadass" width="620" height="255"><img class="hw-d" src="images/handwriting/tharan-name-chalk.png" alt="" aria-hidden="true" width="620" height="255"></h1>
+  <h1><img class="hw-l" src="images/handwriting/tharan-name-ink.png" alt="Tharan Sathyadass" width="620" height="255"><img class="hw-d" src="images/handwriting/tharan-name-chalk.png" alt="" aria-hidden="true" width="620" height="255"><img class="arw hw-l" src="images/handwriting/arrow-ink.png" alt="" aria-hidden="true" width="299" height="435"><img class="arw hw-d" src="images/handwriting/arrow-chalk.png" alt="" aria-hidden="true" width="299" height="435"></h1>
   <p class="bio">A Bangalore-based Indian artist and photographer whose practice centres on the relationship between people and their surroundings.</p>
 </main>
 
