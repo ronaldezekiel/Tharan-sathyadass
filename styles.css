@@ -141,6 +141,7 @@ h1{font-family:var(--f-label);font-weight:700;text-transform:uppercase;font-size
 /* block, not flex: as flex items the bare text nodes and the year span were pulled apart */
 .foot-base{margin-top:64px;display:flow-root;line-height:1.5;color:var(--ink-soft)}
 .foot-sign{float:right;margin:-14px 0 0 24px}
+@media (max-width:599px){.foot-sign{float:none;display:block;margin:16px 0 0}}
 .foot-sign .sig{width:120px;height:auto;transform:rotate(-2deg)}
 @media (min-width:860px){.foot-cols{grid-template-columns:1.2fr 1fr;gap:80px}}
 
