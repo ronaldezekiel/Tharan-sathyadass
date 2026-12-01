@@ -321,8 +321,8 @@ body.dark-page{background:var(--dark);color:#ecebe4;--ink-soft:var(--dark-soft);
 .lb-proc[hidden]{display:none}
 
 /* ---------- art: pannable sheet (pan.js) ---------- */
-.art-page .sec-head{margin-bottom:26px}
-.pan-stage{position:relative;overflow:hidden;overflow:clip;height:clamp(440px,calc(100svh - 230px),820px);margin:0 calc(-1*var(--gutter));touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);outline-offset:-3px}
+
+.pan-stage{position:relative;overflow:hidden;overflow:clip;height:100vh;height:100svh;margin:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:-3px}
 .pan-stage.grab{cursor:grabbing}
 .pan-world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;background:#fff;box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(27,26,23,.07)}
 .pan-world .reg{position:absolute;width:22px;height:22px;pointer-events:none;opacity:.55;
@@ -335,22 +335,18 @@ body.dark-page{background:var(--dark);color:#ecebe4;--ink-soft:var(--dark-soft);
 .cut-grid.is-pan .cutout:focus-visible{outline:1px dashed var(--ink-soft);outline-offset:10px}
 .cut-grid.is-pan .cutout figcaption{font-size:15px;padding-top:10px;white-space:nowrap;transition:opacity .3s}
 .pan-stage.far .cutout figcaption{opacity:0}
-.pan-hint{position:absolute;left:50%;top:10px;transform:translateX(-50%);margin:0;padding:5px 12px;font-size:12px;color:var(--ink-soft);background:rgba(250,250,248,.9);border:1px dashed var(--line);white-space:nowrap;pointer-events:none;transition:opacity .6s;z-index:3}
+.pan-hint{position:absolute;left:50%;top:64px;transform:translateX(-50%);margin:0;padding:5px 12px;font-size:12px;color:var(--ink-soft);background:rgba(250,250,248,.9);border:1px dashed var(--line);white-space:nowrap;pointer-events:none;transition:opacity .6s;z-index:3}
 .pan-hint.gone{opacity:0}
-.pan-ui{position:absolute;right:14px;bottom:60px;z-index:3}
-.pan-btns{display:flex;gap:6px}
-.pan-btns button{font:13px var(--f-type,monospace);height:38px;min-width:38px;padding:0 10px;background:var(--paper);color:var(--ink);border:1px solid var(--ink-soft);border-radius:0;cursor:pointer}
+.pan-ui{position:absolute;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:3}
+.pan-btns{display:flex;gap:4px}
+.pan-btns button{font:15px var(--f-type,monospace);height:32px;min-width:32px;padding:0;background:rgba(250,250,248,.88);color:var(--ink);border:1px solid var(--ink-soft);border-radius:0;cursor:pointer}
 @media (hover:hover){.pan-btns button:hover{background:var(--ink);color:var(--paper)}}
 .pan-btns button:focus-visible{background:var(--ink);color:var(--paper);outline:none}
-.pan-map{overflow:hidden;position:absolute;left:14px;bottom:60px;width:112px;z-index:3;background:rgba(255,255,255,.92);border:1px solid var(--line);cursor:crosshair}
-.pan-map .dot{position:absolute;background:var(--ink);opacity:.3}
-.pan-map .vp{position:absolute;border:1px solid var(--red);background:rgba(214,52,42,.08)}
-@media (max-width:599px){
-  .pan-stage{height:clamp(380px,62svh,560px)}
-  .pan-map{width:64px}
-  .pan-ui,.pan-map{bottom:12px}
-  .pan-btns{gap:4px}.pan-btns button{height:34px;min-width:34px;padding:0 8px}
-}
+.pan-more{position:absolute;left:14px;bottom:max(20px,calc(env(safe-area-inset-bottom) + 6px));z-index:3;font-size:12px;color:var(--ink-soft);text-decoration:none;border-bottom:1px solid currentColor;background:rgba(250,250,248,.8);padding:0 2px}
+@media (max-width:599px){.pan-hint{max-width:calc(100% - 28px);white-space:normal;text-align:center;line-height:1.35}}
+/* full screen: the sheet fills the viewport; brand and menu float on top; the heading stays for screen readers */
+.art-page .sec.first{padding:0 !important;max-width:none !important}
+.art-page .sec-head{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0;white-space:nowrap}
 
 /* mobile photo page: hide the long three-album picture strip at the top */
 @media (max-width:599px){.proj-index{display:none}}
@@ -383,3 +379,8 @@ html.work-root[data-theme=dark] .foot .sig-d{display:block}
 .chrome-brand{position:absolute}
 .pin{position:absolute;bottom:auto;top:calc(100vh - 34px);top:calc(100svh - 34px)}
 .logpage .pin{display:none} /* Work is short: its footer already carries the same lines */
+
+/* photography: show each project's name next to its number (01, 02, 03) on every screen size */
+.proj-index b .vh,.series h2 .vh{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal}
+.series h2{font-size:clamp(20px,5.5vw,26px);line-height:1.1}
+.art-page .pin{display:none}
