@@ -10,7 +10,7 @@
   function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
 
   /* ---- the sheet: x, y (top-left), width, tilt, per drawing. Kept close, in three loose rows. ---- */
-  var SHEET = { w: 1960, h: 1620 };
+  var SHEET = { w: 1960, h: 1330 };
   var PLACE = {
     'charcoal-15.jpg': [140, 140, 300, -1.2],  // elephant
     'charcoal-16.jpg': [520, 220, 440, .8],    // leopard on a branch
@@ -19,11 +19,9 @@
     'charcoal-11.jpg': [130, 640, 320, -.9],   // building with dogs
     'charcoal-06.jpg': [530, 660, 460, .7],    // leopard resting
     'charcoal-17.jpg': [1070, 700, 420, -1],   // clouds
-    'charcoal-02.jpg': [1560, 610, 280, .5],   // woman portrait
-    'charcoal-03.jpg': [540, 1090, 290, -.7],  // man in a turban
-    'charcoal-08.jpg': [930, 1070, 300, .9]    // elephant, line sketch
+    'charcoal-08.jpg': [1560, 610, 300, .9]    // elephant, line sketch
   };
-  var START = { x: 980, y: 560 };
+  var START = { x: 980, y: 540 };
 
   /* ---- build stage ---- */
   var host = grid.parentNode;
@@ -34,8 +32,8 @@
   ['tl', 'tr', 'bl', 'br'].forEach(function (c) { world.appendChild(el('i', 'reg ' + c)); });
   host.insertBefore(stage, grid); stage.appendChild(world); world.appendChild(grid);
   grid.classList.add('is-pan');
-  var sign = el('img', 'pan-sign'); sign.src = 'images/handwriting/tharan.png'; sign.alt = ''; sign.width = 181; sign.height = 88; sign.setAttribute('aria-hidden', 'true');
-  sign.style.left = '1330px'; sign.style.top = '1340px'; world.appendChild(sign);
+  var sign = el('img', 'pan-sign'); sign.src = 'images/handwriting/tharan-name-ink.png'; sign.alt = ''; sign.width = 240; sign.height = 99; sign.setAttribute('aria-hidden', 'true');
+  sign.style.left = '1440px'; sign.style.top = '1100px'; world.appendChild(sign);
   var items = [];
   figs.forEach(function (f, i) {
     var key = (f.dataset.full || '').split('/').pop().replace('.png', '.jpg');
