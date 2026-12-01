@@ -1,6 +1,7 @@
 import numpy as np, sys
 from PIL import Image, ImageFilter, ImageOps, ImageDraw
 src,out_path=sys.argv[1],sys.argv[2]
+GRAIN=float(sys.argv[4]) if len(sys.argv)>4 else 2.2  # film grain strength (mugshot look: ~14)
 PAPER=tuple(int(x) for x in sys.argv[3].split(',')) if len(sys.argv)>3 else (246,243,236)  # border paper colour
 rng=np.random.default_rng(11)
 im=Image.open(src).convert('RGB').crop((90,215,870,1190))
@@ -9,7 +10,7 @@ g=ImageOps.grayscale(im)
 a=np.asarray(g,np.float32)/255
 a=np.clip((a-18/255)/((235-18)/255),0,1)**(1/0.95)   # gentle levels, keep shadows open
 g=Image.fromarray((a*255).astype(np.uint8)).filter(ImageFilter.UnsharpMask(1.6,90,2))
-arr=np.clip(np.asarray(g,np.float32)+rng.normal(0,2.2,(H,W)),0,255).astype(np.uint8)  # very fine grain only
+arr=np.clip(np.asarray(g,np.float32)+rng.normal(0,GRAIN,(H,W)),0,255).astype(np.uint8)  # very fine grain only
 g=Image.fromarray(arr)
 def torn_mask(w,h,amp=7,margin=6):
     m=Image.new('L',(w,h),0); d=ImageDraw.Draw(m)
