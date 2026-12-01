@@ -138,8 +138,10 @@ h1{font-family:var(--f-label);font-weight:700;text-transform:uppercase;font-size
 .dark-page .links .s-k{color:var(--dark-soft)}
 .links a:hover{box-shadow:inset 0 -1px 0 var(--red)}
 .links small{color:var(--ink-soft)}
-.foot-base{margin-top:64px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;color:var(--ink-soft)}
-.foot-sign{display:inline-flex;align-items:center;gap:10px}
+/* block, not flex: as flex items the bare text nodes and the year span were pulled apart */
+.foot-base{margin-top:64px;display:flow-root;line-height:1.5;color:var(--ink-soft)}
+.foot-sign{float:right;margin:-14px 0 0 24px}
+@media (max-width:599px){.foot-sign{float:none;display:block;margin:16px 0 0}}
 .foot-sign .sig{width:120px;height:auto;transform:rotate(-2deg)}
 @media (min-width:860px){.foot-cols{grid-template-columns:1.2fr 1fr;gap:80px}}
 
@@ -270,7 +272,7 @@ body.dark-page{background:var(--dark);color:#ecebe4;--ink-soft:var(--dark-soft);
 /* photography: projects index + one chapter per project */
 .proj-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 84px}
 .proj-index a{display:block;text-decoration:none;color:inherit}
-.proj-index img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:10px;transition:opacity .2s}
+.proj-index img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;margin-bottom:10px;transition:opacity .2s}
 .proj-index a:hover img{opacity:.8}
 .proj-index b{display:block;font-family:var(--f-label);font-weight:700;text-transform:uppercase;font-size:clamp(13px,2.2vw,18px);letter-spacing:.03em;line-height:1.15}
 .proj-index span{display:block;font-family:var(--f-type);font-size:12px;color:var(--dark-soft);margin-top:3px}
