@@ -10,18 +10,16 @@
   function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
 
   /* ---- the sheet: x, y (top-left), width, tilt, per drawing. Kept close, in three loose rows. ---- */
-  var SHEET = { w: 1960, h: 1330 };
+  var SHEET = { w: 1500, h: 1200 };
   var PLACE = {
-    'charcoal-15.jpg': [140, 140, 300, -1.2],  // elephant
-    'charcoal-16.jpg': [520, 220, 440, .8],    // leopard on a branch
-    'charcoal-04.jpg': [1040, 120, 300, -.6],  // woman with earrings
-    'charcoal-07.jpg': [1420, 190, 300, 1],    // cow
-    'charcoal-11.jpg': [130, 640, 320, -.9],   // building with dogs
-    'charcoal-06.jpg': [530, 660, 460, .7],    // leopard resting
-    'charcoal-17.jpg': [1070, 700, 420, -1],   // clouds
-    'charcoal-08.jpg': [1560, 610, 300, .9]    // elephant, line sketch
+    'charcoal-15.jpg': [130, 140, 300, -1.2],  // elephant
+    'charcoal-04.jpg': [560, 120, 300, -.6],   // woman with earrings
+    'charcoal-07.jpg': [990, 150, 300, 1],     // cow
+    'charcoal-11.jpg': [130, 650, 320, -.9],   // building with dogs
+    'charcoal-17.jpg': [560, 690, 420, -1],    // clouds
+    'charcoal-08.jpg': [1090, 640, 300, .9]    // elephant, line sketch
   };
-  var START = { x: 980, y: 540 };
+  var START = { x: 750, y: 590 };
 
   /* ---- build stage ---- */
   var host = grid.parentNode;
@@ -33,7 +31,7 @@
   host.insertBefore(stage, grid); stage.appendChild(world); world.appendChild(grid);
   grid.classList.add('is-pan');
   var sign = el('img', 'pan-sign'); sign.src = 'images/handwriting/tharan-name-ink.png'; sign.alt = ''; sign.width = 240; sign.height = 99; sign.setAttribute('aria-hidden', 'true');
-  sign.style.left = '1440px'; sign.style.top = '1100px'; world.appendChild(sign);
+  sign.style.left = '640px'; sign.style.top = '1030px'; world.appendChild(sign);
   var items = [];
   figs.forEach(function (f, i) {
     var key = (f.dataset.full || '').split('/').pop().replace('.png', '.jpg');

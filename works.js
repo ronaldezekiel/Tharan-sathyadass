@@ -14,8 +14,6 @@
 window.WORKS = [
   { id:'w02', file:'charcoal-15.jpg', section:'charcoal', title:'Elephant', year:'', medium:'charcoal', w:511, h:700, cut:true, span:4 }, // working title
   { id:'w03', file:'charcoal-04.jpg', section:'charcoal', title:'Woman with earrings', year:'', medium:'charcoal', w:531, h:700, cut:true, span:4 }, // working title
-  { id:'w04', file:'charcoal-16.jpg', section:'charcoal', title:'Leopard on a branch', year:'', medium:'charcoal', w:700, h:506, cut:true, span:4 }, // working title
-  { id:'w05', file:'charcoal-06.jpg', section:'charcoal', title:'Leopard resting', year:'', medium:'charcoal', w:700, h:525, cut:true, span:7 }, // working title
   { id:'w08', file:'charcoal-07.jpg', section:'charcoal', title:'Cow', year:'', medium:'ink', w:481, h:700, cut:true, span:3 }, // working title
   { id:'w09', file:'charcoal-08.jpg', section:'charcoal', title:'Elephant, line sketch', year:'', medium:'ink', w:527, h:700, cut:true, span:5 }, // working title
   { id:'w10', file:'charcoal-17.jpg', section:'charcoal', title:'Clouds', year:'', medium:'print', w:700, h:479, cut:true, span:7 }, // working title
