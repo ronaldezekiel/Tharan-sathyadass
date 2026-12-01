@@ -9,16 +9,16 @@
 <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400;0,500;1,400&family=Special+Elite&family=Zeyada&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/portrait/tharan-clear.webp">
+<link rel="preload" as="image" href="images/portrait/tharan-mug.webp">
 <style>
 /* Landing: a worn photocopied sheet. Location top left, About top right, the three sections
    along the bottom with Contact at the right. A small taped photocopy of Tharan in the centre
    with his name handwritten under it. Light = white, dark = soot. Follows the system setting until the visitor flips the switch (remembered). */
 :root{--bg:#fafaf8;--fg:#1b1a17;--soft:#5f5c54;--rule:#d9d6cc;--paper:url(images/paper/paper-c-wide.jpg);--paper-tall:url(images/paper/paper-c-tall.jpg);--blend:multiply;--grain:.85}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark;--bg:#17120f;--fg:#ebe2d3;--soft:#a3957f;--rule:#3a3029;--paper:url(images/paper/paper-c-wide-dark.jpg);--paper-tall:url(images/paper/paper-c-tall-dark.jpg);--blend:screen;--grain:.42}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0b;--fg:#ebe6dc;--soft:#a39d92;--rule:#2a2a2a;--paper:none;--paper-tall:none;--blend:normal;--grain:0}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme=light]){--bg:#17120f;--fg:#ebe2d3;--soft:#a3957f;--rule:#3a3029;--paper:url(images/paper/paper-c-wide-dark.jpg);--paper-tall:url(images/paper/paper-c-tall-dark.jpg);--blend:screen;--grain:.42}
+  :root:not([data-theme=light]){--bg:#0b0b0b;--fg:#ebe6dc;--soft:#a39d92;--rule:#2a2a2a;--paper:none;--paper-tall:none;--blend:normal;--grain:0}
 }
 
 *{box-sizing:border-box}
@@ -54,6 +54,8 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 /* the taped photocopy */
 .por{position:relative;margin:0;width:clamp(150px,15vw,200px);transform:rotate(-1.5deg);filter:drop-shadow(0 1px 1px rgba(30,20,10,.18)) drop-shadow(0 6px 10px rgba(30,20,10,.12))}
 .por img{display:block;width:100%;height:auto}
+/* mugshot grain: film noise laid over the photo at screen resolution */
+.por::after{content:"";position:absolute;left:4%;right:4%;top:3.5%;bottom:3.5%;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/120px 120px;mix-blend-mode:overlay;opacity:.7}
 /* dark mode: the print sits on a dimmer, warmer paper so its border doesn't glare on soot */
 .por .por-d{display:none}
 :root[data-theme=dark] .por .por-l{display:none}
@@ -125,7 +127,7 @@ dialog>*{position:relative;z-index:1}
 </header>
 
 <main>
-  <figure class="por"><span class="tape" aria-hidden="true"></span><img class="por-l" src="images/portrait/tharan-clear.webp" alt="Portrait of Tharan Sathyadass" width="618" height="764"><img class="por-d" src="images/portrait/tharan-clear-dark.webp" alt="Portrait of Tharan Sathyadass" width="618" height="764"></figure>
+  <figure class="por"><span class="tape" aria-hidden="true"></span><img class="por-l" src="images/portrait/tharan-mug.webp" alt="Portrait of Tharan Sathyadass" width="618" height="764"><img class="por-d" src="images/portrait/tharan-mug-dark.webp" alt="Portrait of Tharan Sathyadass" width="618" height="764"></figure>
   <h1><img class="hw-l" src="images/handwriting/tharan-name-ink.png" alt="Tharan Sathyadass" width="620" height="255"><img class="hw-d" src="images/handwriting/tharan-name-chalk.png" alt="" aria-hidden="true" width="620" height="255"><img class="arw hw-l" src="images/handwriting/arrow-ink.png" alt="" aria-hidden="true" width="448" height="333"><img class="arw hw-d" src="images/handwriting/arrow-chalk.png" alt="" aria-hidden="true" width="448" height="333"></h1>
   <p class="bio">A Bangalore-based Indian artist and photographer whose practice centres on the relationship between people and their surroundings.</p>
 </main>
