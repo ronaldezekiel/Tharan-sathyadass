@@ -4,6 +4,7 @@
    file    : image name; the site loads images/works/thumb/<file> in the grid and images/works/<file> (1600px) in the lightbox
    section : 'charcoal' | 'canvas' | 'photography'
    series  : photography only: 'godavari' | 'streets' | 'coast' (series titles live in index.html)
+   gloss   : optional small italic English note shown next to the title (used for the Hindi title); lang: language tag for the title
    title   : shown as  "No. 004 — <title>"   ("// working title" = guessed, please confirm)
    year, medium : optional, hidden when empty ('')
    w, h    : pixel size of the thumb (sets card shape, avoids layout shift). Re-run image prep if you swap a file.
@@ -12,12 +13,14 @@
    cover   : true = shown larger, first in its series
    ------------------------------------------------------------------ */
 window.WORKS = [
-  { id:'w02', file:'charcoal-15.jpg', section:'charcoal', title:'Elephant', year:'', medium:'charcoal', w:511, h:700, cut:true, span:4 }, // working title
-  { id:'w03', file:'charcoal-04.jpg', section:'charcoal', title:'Woman with earrings', year:'', medium:'charcoal', w:531, h:700, cut:true, span:4 }, // working title
-  { id:'w08', file:'charcoal-07.jpg', section:'charcoal', title:'Cow', year:'', medium:'ink', w:481, h:700, cut:true, span:3 }, // working title
-  { id:'w09', file:'charcoal-08.jpg', section:'charcoal', title:'Elephant, line sketch', year:'', medium:'ink', w:527, h:700, cut:true, span:5 }, // working title
-  { id:'w10', file:'charcoal-17.jpg', section:'charcoal', title:'Clouds', year:'', medium:'print', w:700, h:479, cut:true, span:7 }, // working title
-  { id:'w11', file:'charcoal-11.jpg', section:'charcoal', title:'Building with dogs', year:'', medium:'watercolour', w:530, h:700, cut:true, span:5 }, // working title
+  { id:'w02', file:'charcoal-15.jpg', section:'charcoal', title:'Kira', year:'', medium:'charcoal', w:511, h:700, cut:true, span:4 },
+  { id:'w50', file:'charcoal-18.jpg', section:'charcoal', title:'By the Yamuna', year:'', medium:'charcoal', w:700, h:369, cut:true, span:6 },
+  { id:'w03', file:'charcoal-04.jpg', section:'charcoal', title:'The Lady', year:'', medium:'charcoal', w:531, h:700, cut:true, span:4 },
+  { id:'w08', file:'charcoal-07.jpg', section:'charcoal', title:'\u0917\u093e\u092f', gloss:'cow', lang:'hi', year:'', medium:'ink', w:481, h:700, cut:true, span:3 }, // Hindi for cow; gloss shows in italics next to it
+  { id:'w11', file:'charcoal-11.jpg', section:'charcoal', title:'Wolomoloo', year:'', medium:'watercolour', w:530, h:700, cut:true, span:5 },
+  { id:'w51', file:'charcoal-19.jpg', section:'charcoal', title:'Panther', year:'', medium:'charcoal', w:700, h:499, cut:true, span:5 },
+  { id:'w10', file:'charcoal-17.jpg', section:'charcoal', title:'Found (Luke 15)', year:'', medium:'print', w:700, h:479, cut:true, span:7 },
+  { id:'w09', file:'charcoal-08.jpg', section:'charcoal', title:'Ralph', year:'', medium:'ink', w:527, h:700, cut:true, span:5 },
   { id:'w12', file:'godavari-21.jpg', section:'photography',series:'godavari',cover:true, title:'By the Godavari (cover)', year:'', medium:'', w:525, h:700 }, // working title
   { id:'w13', file:'godavari-07.jpg', section:'photography',series:'godavari', title:'Untitled', year:'', medium:'', w:525, h:700 }, // TODO title
   { id:'w14', file:'godavari-08.jpg', section:'photography',series:'godavari', title:'Untitled', year:'', medium:'', w:525, h:700 }, // TODO title

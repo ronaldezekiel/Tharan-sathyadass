@@ -358,3 +358,7 @@ body.dark-page{background:var(--dark);color:#ecebe4;--ink-soft:var(--dark-soft);
 
 /* casual-save deterrents */
 img{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* captions: Hindi title with a small italic English note */
+.tag [lang=hi]{font-family:"Tiro Devanagari Hindi","Noto Sans Devanagari",serif;font-size:1.2em}
+.tag .gloss{font-style:italic;font-family:Georgia,"Times New Roman",serif;opacity:.85}
