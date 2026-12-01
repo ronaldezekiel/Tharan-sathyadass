@@ -44,16 +44,15 @@
 
   /* ---- controls ---- */
   var ui = el('div', 'pan-ui');
-  ui.innerHTML = '<div class="pan-btns mono"><button type="button" data-z="-1" aria-label="Zoom out">&minus;</button><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" class="pan-home" aria-label="Back to start">&#8634; start</button></div>';
-  var hint = el('p', 'pan-hint mono', 'drag &middot; pinch &middot; tap a drawing to open');
-  var map = el('div', 'pan-map'); map.setAttribute('aria-hidden', 'true');
-  var vpBox = el('i', 'vp');
-  stage.appendChild(hint); stage.appendChild(map); stage.appendChild(ui);
+  ui.innerHTML = '<div class="pan-btns mono"><button type="button" data-z="-1" aria-label="Zoom out">&minus;</button><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" class="pan-home" aria-label="Back to start">&#8634;</button></div>';
+  var hint = el('p', 'pan-hint mono', 'drag to look around &middot; pinch to zoom');
+  var more = el('a', 'pan-more mono', 'about &amp; contact &darr;'); more.href = '#about';
+  stage.appendChild(hint); stage.appendChild(more); stage.appendChild(ui);
 
   /* ---- view state ---- */
   var st = { x: 0, y: 0, s: 1 }, minS = .3, maxS = 2, PAD = 50, vel = { x: 0, y: 0 }, raf = 0, tween = 0, touched = false;
   function vw() { return stage.clientWidth; } function vh() { return stage.clientHeight; }
-  function homeScale() { return Math.min(.62, vh() / 1000, Math.max(.42, vw() / 1800)); }
+  function homeScale() { return Math.min(.62, vh() / 900, Math.max(.5, vw() / 1800)); }
   function fitMin() { minS = Math.max(.2, Math.min(vw() / SHEET.w, vh() / SHEET.h)); }
   function clamp() {
     var w = SHEET.w * st.s, h = SHEET.h * st.s;
@@ -64,9 +63,6 @@
   function apply() {
     clamp();
     world.style.transform = 'translate3d(' + st.x + 'px,' + st.y + 'px,0) scale(' + st.s + ')';
-    var k = map.clientWidth / SHEET.w;
-    var bx = Math.max(0, -st.x / st.s * k), by = Math.max(0, -st.y / st.s * k), bw = Math.min(SHEET.w * k, (-st.x + vw()) / st.s * k) - bx, bh = Math.min(SHEET.h * k, (-st.y + vh()) / st.s * k) - by;
-    vpBox.style.cssText = 'left:' + bx + 'px;top:' + by + 'px;width:' + Math.max(2, bw) + 'px;height:' + Math.max(2, bh) + 'px';
     far();
     if (st.s > 1.15 && !swapped) { swapped = true; items.forEach(function (it) { var im = it.f.querySelector('.plate > img'); if (im && it.f.dataset.full) im.src = it.f.dataset.full; }); } // sharper files once zoomed in
   }
@@ -91,7 +87,7 @@
   function dist() { var a = Array.from(P.values()); return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
   function mid() { var a = Array.from(P.values()), r = stage.getBoundingClientRect(); return { x: (a[0].x + a[1].x) / 2 - r.left, y: (a[0].y + a[1].y) / 2 - r.top }; }
   stage.addEventListener('pointerdown', function (e) {
-    if (e.target.closest('.pan-ui,.pan-map')) return;
+    if (e.target.closest('.pan-ui,.pan-more')) return;
     P.set(e.pointerId, { x: e.clientX, y: e.clientY }); cancelAnimationFrame(raf); cancelAnimationFrame(tween); vel = { x: 0, y: 0 };
     if (P.size === 1) moved = 0; if (P.size === 2) pd = dist();
     stage.classList.add('grab');
@@ -123,7 +119,7 @@
     if (ox === st.x && oy === st.y) return; // nothing left to pan: let the page scroll
     e.preventDefault();
   }, { passive: false });
-  stage.addEventListener('dblclick', function (e) { var r = stage.getBoundingClientRect(); if (e.target.closest('.pan-ui')) return; var h = homeScale(); zoomAt(st.s < h * 1.3 ? h * 1.9 : h, e.clientX - r.left, e.clientY - r.top); });
+  stage.addEventListener('dblclick', function (e) { var r = stage.getBoundingClientRect(); if (e.target.closest('.pan-ui,.pan-more')) return; var h = homeScale(); zoomAt(st.s < h * 1.3 ? h * 1.9 : h, e.clientX - r.left, e.clientY - r.top); });
   stage.addEventListener('keydown', function (e) {
     if (e.target !== stage) return;
     var d = { ArrowLeft: [90, 0], ArrowRight: [-90, 0], ArrowUp: [0, 90], ArrowDown: [0, -90] }[e.key];
@@ -139,24 +135,8 @@
   });
   figs.forEach(function (f, i) { f.addEventListener('focus', function () { if (f.matches(':focus-visible')) go(centreOn(items[i]), 500); }); }); // keyboard: bring the focused drawing into view
 
-  /* ---- mini map (bottom-left): shows where you are, click or drag to jump ---- */
-  items.forEach(function (it) {
-    var b = el('i', 'dot'); it.dot = b; map.appendChild(b);
-  });
-  map.appendChild(vpBox);
-  function layMap() {
-    var k = map.clientWidth / SHEET.w; map.style.height = (SHEET.h * k) + 'px';
-    items.forEach(function (it) { var h = it.f.offsetHeight || it.w * 1.3; it.dot.style.cssText = 'left:' + it.x * k + 'px;top:' + it.y * k + 'px;width:' + it.w * k + 'px;height:' + h * k + 'px'; });
-  }
-  function jump(e) { var r = map.getBoundingClientRect(), k = r.width / SHEET.w; var wx = (e.clientX - r.left) / k, wy = (e.clientY - r.top) / k; st.x = vw() / 2 - wx * st.s; st.y = vh() / 2 - wy * st.s; apply(); touch(); }
-  var mdown = false;
-  map.addEventListener('pointerdown', function (e) { mdown = true; cancelAnimationFrame(raf); try { map.setPointerCapture(e.pointerId); } catch (x) {} jump(e); });
-  map.addEventListener('pointermove', function (e) { if (mdown) jump(e); });
-  map.addEventListener('pointerup', function () { mdown = false; });
-
   /* ---- go ---- */
-  function init() { fitMin(); var h = homeView(); st.s = h.s; st.x = h.x; st.y = h.y; layMap(); apply(); }
+  function init() { fitMin(); var h = homeView(); st.s = h.s; st.x = h.x; st.y = h.y; apply(); }
   init();
-  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { fitMin(); layMap(); apply(); }, 100); });
-  window.addEventListener('load', function () { layMap(); apply(); });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { fitMin(); apply(); }, 100); });
 })();
