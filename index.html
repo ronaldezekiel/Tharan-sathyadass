@@ -9,7 +9,7 @@
 <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400;0,500;1,400&family=Special+Elite&family=Zeyada&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/portrait/tharan-print.webp">
+<link rel="preload" as="image" href="images/portrait/tharan-clear.webp">
 <style>
 /* Landing: a worn photocopied sheet. Location top left, About top right, the three sections
    along the bottom with Contact at the right. A small taped photocopy of Tharan in the centre
@@ -52,10 +52,24 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 /* the taped photocopy */
 .por{position:relative;margin:0;width:clamp(150px,15vw,200px);transform:rotate(-1.5deg);filter:drop-shadow(0 1px 1px rgba(30,20,10,.18)) drop-shadow(0 6px 10px rgba(30,20,10,.12))}
 .por img{display:block;width:100%;height:auto}
+/* dark mode: the print sits on a dimmer, warmer paper so its border doesn't glare on soot */
+.por .por-d{display:none}
+:root[data-theme=dark] .por .por-l{display:none}
+:root[data-theme=dark] .por .por-d{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .por .por-l{display:none}:root:not([data-theme=light]) .por .por-d{display:block}}
 .tape{position:absolute;left:50%;top:-9px;width:62px;height:18px;margin-left:-31px;transform:rotate(3deg);background:rgba(222,208,170,.78);z-index:2;
   clip-path:polygon(0 10%,5% 0,9% 12%,14% 0,100% 0,96% 25%,100% 50%,96% 75%,100% 100%,10% 100%,6% 88%,2% 100%,0 90%,3% 55%,0 30%)}
-/* his name, handwritten (Zeyada stands in until his own handwriting is scanned) */
-h1{margin:10px 0 0;font-family:"Zeyada",cursive;font-weight:400;font-size:clamp(44px,4.2vw,60px);line-height:1.05;transform:rotate(-2deg)}
+/* his name in his own handwriting (scanned signature, Dec 1) */
+h1{position:relative;margin:4px 0 -6px;line-height:0}
+/* his dashed arrow: from the name, looping back up to point at his portrait ("that's me") */
+h1 .arw{position:absolute;left:62%;top:-150px;width:220px !important;height:auto;margin:0;pointer-events:none}
+/* Tharan's own handwritten name (scan), ink on light paper, chalk on soot */
+h1 img{display:block;width:clamp(220px,19vw,280px);height:auto;margin:6px 0 4px}
+h1 .hw-d{display:none}
+:root[data-theme=dark] h1 .hw-l{display:none}
+:root[data-theme=dark] h1 .arw.hw-d{display:block}
+:root[data-theme=dark] h1 .hw-d{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h1 .hw-l{display:none}:root:not([data-theme=light]) h1 .hw-d{display:block}}
 .bio{margin:20px 0 0;max-width:30em;text-transform:uppercase;font-size:14px;line-height:1.4;letter-spacing:.02em;text-wrap:balance;color:var(--soft)}
 
 /* About and Contact: a sheet of the same paper */
@@ -96,7 +110,8 @@ dialog>*{position:relative;z-index:1}
   .nav b{display:none}
   main{padding:20px}
   .por{width:min(46vw,190px)}
-  h1{font-size:38px}
+  h1 img{width:min(54vw,210px)}
+  h1 .arw{width:132px !important;left:70%;top:-86px}
   .bio{font-size:13px}
 }
 </style>
@@ -108,8 +123,8 @@ dialog>*{position:relative;z-index:1}
 </header>
 
 <main>
-  <figure class="por"><span class="tape" aria-hidden="true"></span><img src="images/portrait/tharan-print.webp" alt="Portrait of Tharan Sathyadass" width="618" height="764"></figure>
-  <h1>Tharan Sathyadass</h1>
+  <figure class="por"><span class="tape" aria-hidden="true"></span><img class="por-l" src="images/portrait/tharan-clear.webp" alt="Portrait of Tharan Sathyadass" width="618" height="764"><img class="por-d" src="images/portrait/tharan-clear-dark.webp" alt="Portrait of Tharan Sathyadass" width="618" height="764"></figure>
+  <h1><img class="hw-l" src="images/handwriting/tharan-name-ink.png" alt="Tharan Sathyadass" width="620" height="255"><img class="hw-d" src="images/handwriting/tharan-name-chalk.png" alt="" aria-hidden="true" width="620" height="255"><img class="arw hw-l" src="images/handwriting/arrow-ink.png" alt="" aria-hidden="true" width="448" height="333"><img class="arw hw-d" src="images/handwriting/arrow-chalk.png" alt="" aria-hidden="true" width="448" height="333"></h1>
   <p class="bio">A Bangalore-based Indian artist and photographer whose practice centres on the relationship between people and their surroundings.</p>
 </main>
 
