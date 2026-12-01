@@ -15,7 +15,7 @@
     var host = document.querySelector(w.series ? '.collage[data-series="' + w.series + '"]' : '.collage[data-section="' + w.section + '"]');
     if (!host) return;
     var title = w.title || 'Untitled';
-    var cap = 'No. ' + pad(i + 2) + ' \u2014 ' + title; // No. 001 is the hero
+    var cap = 'No. ' + pad(i + 2) + (w.section === 'photography' ? '' : ' \u2014 ' + title); // No. 001 is the hero; photos show the number only
     var meta = [w.year, w.medium].filter(Boolean).join(', ');
     var base = w.file.replace(/\.jpg$/, '');
     var f = el('figure', 'work ' + (w.cut ? 'cutout art' : 'photo'));
