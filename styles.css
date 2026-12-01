@@ -355,3 +355,6 @@ body.dark-page{background:var(--dark);color:#ecebe4;--ink-soft:var(--dark-soft);
 @media (max-width:480px){.links .s-v{font-size:13.5px}.links .s-k{flex-basis:5.2em}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .proj-index b{font-family:var(--f-type)}
+
+/* casual-save deterrents */
+img{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
