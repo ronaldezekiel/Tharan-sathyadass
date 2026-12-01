@@ -79,7 +79,7 @@
   }
   function homeView() { var s = homeScale(); return { s: s, x: vw() / 2 - START.x * s, y: vh() / 2 - START.y * s }; }
   function centreOn(it) { var s = Math.max(st.s, homeScale()), h = it.f.offsetHeight || 400; return { s: s, x: vw() / 2 - (it.x + it.w / 2) * s, y: vh() / 2 - (it.y + h / 2) * s }; }
-  function far() { stage.classList.toggle('far', st.s < .45); }
+  function far() { stage.style.setProperty('--cap', Math.max(1, 11.5 / (15 * st.s)).toFixed(3)); } // captions keep a readable size on screen when zoomed out
   function touch() { if (touched) return; touched = true; hint.classList.add('gone'); }
 
   /* ---- pointers: one finger / mouse pans, two fingers pinch ---- */
